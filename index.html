@@ -36,7 +36,228 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .chat-hero{background:radial-gradient(circle at 90% 10%,rgba(249,115,22,.38),transparent 35%),linear-gradient(125deg,#0f172a,#172554 58%,#1e293b);box-shadow:0 14px 35px rgba(15,23,42,.16)}
 .chat-mode{display:flex;align-items:center;gap:12px;text-align:left;padding:12px;border:1px solid rgba(255,255,255,.16);border-radius:15px;background:rgba(255,255,255,.07);color:#e2e8f0;transition:.2s}.chat-mode>span:first-child{font-size:23px}.chat-mode b{display:block;font-size:13px}.chat-mode small{display:block;color:#cbd5e1;font-size:10px;margin-top:2px}.chat-mode.active{background:#f97316;border-color:#fb923c;color:white;box-shadow:0 6px 18px rgba(249,115,22,.25)}.chat-mode.active small{color:#ffedd5}
 .chat-messages{height:390px;overflow-y:auto;scroll-behavior:smooth}.chat-bubble{max-width:min(86%,520px);padding:10px 13px;border-radius:18px;box-shadow:0 2px 8px rgba(15,23,42,.045);overflow-wrap:anywhere}.chat-bubble.mine{background:linear-gradient(135deg,#f97316,#ea580c);color:white;border-bottom-right-radius:5px}.chat-bubble.theirs{background:white;color:#1e293b;border:1px solid #e8edf4;border-bottom-left-radius:5px}.dark .chat-bubble.theirs{background:#1e293b;color:#e2e8f0;border-color:#334155}.chat-meta{display:flex;align-items:center;gap:10px;font-size:10px;margin-bottom:4px;opacity:.72}.chat-reply{font-size:10px;font-weight:700;opacity:.75;margin-top:7px;padding-top:5px;border-top:1px solid currentColor;text-align:right}
-.chat-input{resize:vertical;max-height:110px;min-height:44px;padding:12px 14px;border:1px solid #e2e8f0;border-radius:14px;background:#f8fafc;color:#0f172a;font-size:14px}.dark .chat-input{background:#0f172a;color:#e2e8f0;border-color:#334155}.chat-send{width:46px;height:44px;flex:none;border-radius:14px;background:#f97316;color:white;font-size:21px;font-weight:800;box-shadow:0 5px 12px rgba(249,115,22,.25)}.emoji-row{display:flex;gap:7px;overflow-x:auto}.emoji-row button{font-size:18px;padding:5px 8px;border-radius:9px;background:#f1f5f9}.dark .emoji-row button{background:#1e293b}.chat-user{width:100%;text-align:left;padding:11px;border:1px solid #e8edf4;border-radius:13px;transition:.15s}.chat-user:hover,.chat-user.selected{border-color:#fb923c;background:#fff7ed}.dark .chat-user{border-color:#334155}.dark .chat-user:hover,.dark .chat-user.selected{background:#3b2418}@media(max-width:640px){.chat-messages{height:55vh;min-height:300px;max-height:520px}.chat-bubble{max-width:92%}}</style>
+.chat-input{resize:vertical;max-height:110px;min-height:44px;padding:12px 14px;border:1px solid #e2e8f0;border-radius:14px;background:#f8fafc;color:#0f172a;font-size:14px}.dark .chat-input{background:#0f172a;color:#e2e8f0;border-color:#334155}.chat-send{width:46px;height:44px;flex:none;border-radius:14px;background:#f97316;color:white;font-size:21px;font-weight:800;box-shadow:0 5px 12px rgba(249,115,22,.25)}.emoji-row{display:flex;gap:7px;overflow-x:auto}.emoji-row button{font-size:18px;padding:5px 8px;border-radius:9px;background:#f1f5f9}.dark .emoji-row button{background:#1e293b}.chat-user{width:100%;text-align:left;padding:11px;border:1px solid #e8edf4;border-radius:13px;transition:.15s}.chat-user:hover,.chat-user.selected{border-color:#fb923c;background:#fff7ed}.dark .chat-user{border-color:#334155}.dark .chat-user:hover,.dark .chat-user.selected{background:#3b2418}@media(max-width:640px){.chat-messages{height:55vh;min-height:300px;max-height:520px}.chat-bubble{max-width:92%}}
+/* ===== Premium EdTech UI refresh: additive, feature-safe layer ===== */
+:root{
+ --msc-navy:#10213f;--msc-blue:#2563eb;--msc-blue-soft:#eff6ff;
+ --msc-orange:#f97316;--msc-border:#e5eaf2;--msc-muted:#64748b;
+ --msc-shadow:0 12px 32px rgba(15,35,70,.065);
+}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{background:radial-gradient(ellipse at 8% 0%,rgba(219,234,254,.62),transparent 30%),#f6f8fc!important;color:#17243a}
+.dark body{background:radial-gradient(ellipse at 8% 0%,rgba(30,58,138,.18),transparent 32%),#091322!important;color:#e7edf7}
+button,a,input,select,textarea{transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+button:active{transform:translateY(1px)}
+header{box-shadow:0 5px 22px rgba(15,35,70,.045);border-color:rgba(226,232,240,.85)!important}
+.dark header{box-shadow:0 5px 22px rgba(0,0,0,.14);border-color:#263449!important}
+header>div{max-width:1440px!important;min-height:76px}
+header [aria-label="MPSC Study Circle logo"]{box-shadow:0 8px 18px rgba(15,35,70,.18);border-radius:16px}
+header .text-orange-600{color:#ea580c}
+main{max-width:1440px!important;padding-top:28px!important;padding-bottom:56px!important}
+.card{border:1px solid var(--msc-border)!important;border-radius:20px!important;box-shadow:var(--msc-shadow)!important;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.card:hover{box-shadow:0 16px 36px rgba(15,35,70,.085)!important;border-color:#d6e1f0!important}
+.dark .card{border-color:#26364d!important;box-shadow:0 10px 30px rgba(0,0,0,.13)!important}
+.dark .card:hover{border-color:#3b5272!important}
+.chat-hero{border-radius:22px}
+.navbtn{padding:11px 15px;border:1px solid transparent;border-radius:13px;color:#53627a;font-size:13px;letter-spacing:.005em}
+.navbtn:hover{background:#fff;color:#1d4ed8;border-color:#dbeafe}
+.navbtn.active{background:linear-gradient(135deg,#eaf2ff,#fff4eb)!important;color:#1d4ed8!important;border-color:#d9e7ff!important;box-shadow:0 4px 12px rgba(37,99,235,.08)}
+.dark .navbtn:hover{background:#172842;color:#bfdbfe;border-color:#304969}
+.dark .navbtn.active{background:linear-gradient(135deg,#172e50,#3b281e)!important;color:#bfdbfe!important;border-color:#365477!important}
+nav.flex.gap-1{position:sticky;top:76px;z-index:30;padding:7px!important;border:1px solid #e6ebf3;background:rgba(255,255,255,.9)!important;backdrop-filter:blur(14px);box-shadow:0 8px 22px rgba(15,35,70,.055);scrollbar-width:thin}
+.dark nav.flex.gap-1{background:rgba(12,23,40,.92)!important;border-color:#293951}
+nav.flex.gap-1::-webkit-scrollbar{height:4px}
+nav.flex.gap-1::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:99px}
+#dashboard>div:first-child .card{min-height:124px;position:relative;overflow:hidden}
+#dashboard>div:first-child .card>div:first-child{letter-spacing:.01em}
+#dashboard>div:first-child .card [id^="kpi"]{letter-spacing:-.04em}
+#dashboard>div:first-child .card:nth-child(1){background:linear-gradient(145deg,#fff,#f7fbff)}
+#dashboard>div:first-child .card:nth-child(2){background:linear-gradient(145deg,#fff,#f5fbf8)}
+#dashboard>div:first-child .card:nth-child(3){background:linear-gradient(145deg,#fff,#fff8f2)}
+#dashboard>div:first-child .card:nth-child(4){background:linear-gradient(145deg,#fff,#fffaf0)}
+.dark #dashboard>div:first-child .card{background:#111e31}
+#dashboard section h2,#dashboard h2{letter-spacing:-.02em}
+#dashboard .bg-gradient-to-r.from-slate-900{border-radius:22px!important;box-shadow:0 18px 38px rgba(15,35,70,.2)}
+#dashboard .bg-gradient-to-r.from-slate-900 h1{line-height:1.35;letter-spacing:-.025em}
+#dashboard .bg-gradient-to-r.from-slate-900 .bg-white\/10{border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(8px)}
+button.bg-orange-600,button.bg-orange-700,a.bg-orange-600{box-shadow:0 6px 15px rgba(234,88,12,.16)}
+button.bg-orange-600:hover,button.bg-orange-700:hover,a.bg-orange-600:hover{filter:brightness(.96);box-shadow:0 9px 20px rgba(234,88,12,.22)}
+input,select,textarea{border-color:#dce4ef!important;border-radius:12px!important}
+input:focus,select:focus,textarea:focus{border-color:#60a5fa!important;box-shadow:0 0 0 4px rgba(59,130,246,.1)!important}
+.dark input,.dark select,.dark textarea{border-color:#35465f!important}
+.dark input:focus,.dark select:focus,.dark textarea:focus{border-color:#60a5fa!important}
+.tabpanel{animation:mscFade .22s ease both}
+@keyframes mscFade{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+#authLayer>div{border:1px solid rgba(255,255,255,.22);box-shadow:0 30px 90px rgba(0,0,0,.35)}
+#authLayer .bg-slate-900{background:linear-gradient(145deg,#10213f,#1e3a8a)}
+#themeBtn{background:rgba(255,255,255,.72)}
+.dark #themeBtn{background:#15243a}
+@media(max-width:768px){
+ main{padding:16px 14px 42px!important}
+ header>div{min-height:66px}
+ nav.flex.gap-1{top:65px;margin-left:-2px;margin-right:-2px;border-radius:15px;gap:4px}
+ .navbtn{padding:10px 12px;font-size:12px}
+ #dashboard>div:first-child .card{min-height:112px;padding:13px}
+ #dashboard .bg-gradient-to-r.from-slate-900{border-radius:19px!important}
+ .card{border-radius:17px!important}
+}
+@media(max-width:420px){
+ header .text-lg{font-size:15px}
+ header .w-11{width:38px;height:38px}
+ #dashboard>div:first-child .card{padding:11px}
+ #dashboard>div:first-child .card .text-2xl{font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+
+/* ===== Premium full-site experience: all-section visual system (feature-safe) ===== */
+:root{
+ --msc-ink:#14233b;--msc-primary:#2457d6;--msc-primary-2:#3978f6;
+ --msc-accent:#f47721;--msc-line:#e4eaf3;--msc-surface:#fff;
+ --msc-radius:22px;--msc-elev:0 16px 42px rgba(20,45,85,.075);
+}
+*{box-sizing:border-box}
+body{letter-spacing:.002em}
+::selection{background:#dbeafe;color:#173b85}
+a{ text-underline-offset:3px }
+main{width:min(100% - 32px,1440px)!important}
+main>section{margin-bottom:26px}
+main section h2{font-weight:800;letter-spacing:-.025em}
+main section h3{font-weight:750;letter-spacing:-.015em}
+.card{padding:clamp(16px,2vw,25px);border-radius:var(--msc-radius)!important;background:linear-gradient(155deg,#fff 0%,#fcfdff 100%)!important}
+.dark .card{background:linear-gradient(155deg,#142239 0%,#101b2d 100%)!important}
+.card .text-slate-500,.card .text-gray-500{color:#718096}
+.dark .card .text-slate-500,.dark .card .text-gray-500{color:#a8b6ca}
+header{backdrop-filter:blur(18px) saturate(150%)}
+header>div{width:min(100% - 32px,1440px)!important}
+header .font-extrabold{letter-spacing:-.035em}
+header a,header button{border-radius:13px}
+header button:hover,header a:hover{transform:translateY(-1px)}
+/* Main navigation and page transitions */
+nav.flex.gap-1{display:flex;align-items:center;gap:6px!important;border-radius:18px!important;padding:8px!important}
+.navbtn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;font-weight:700}
+.navbtn.active{box-shadow:inset 0 0 0 1px rgba(37,99,235,.09),0 5px 14px rgba(37,99,235,.08)}
+/* Hero and dashboard */
+#dashboard>section:first-child,#dashboard>div:first-child{scroll-margin-top:120px}
+#dashboard .bg-gradient-to-r.from-slate-900{position:relative;isolation:isolate;overflow:hidden}
+#dashboard .bg-gradient-to-r.from-slate-900:after{content:"";position:absolute;z-index:-1;width:330px;height:330px;right:-100px;bottom:-190px;border-radius:50%;background:radial-gradient(circle,rgba(96,165,250,.24),transparent 68%)}
+#dashboard .card{position:relative;overflow:hidden}
+#dashboard .card:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,#3b82f6,#f97316);opacity:.0;transition:opacity .2s}
+#dashboard .card:hover:before{opacity:1}
+#dashboard .card .text-2xl,#dashboard .card .text-3xl{font-variant-numeric:tabular-nums}
+#dashboard .card button,#dashboard .card a{font-weight:700}
+/* Consistent controls across every module */
+button:not(.navbtn){font-weight:650}
+button:disabled{opacity:.55;cursor:not-allowed;transform:none!important}
+input,select,textarea{min-height:42px;background-color:#fbfcfe!important;color:#17243a}
+textarea{line-height:1.65}
+.dark input,.dark select,.dark textarea{background-color:#0c1728!important;color:#e5edf8}
+input::placeholder,textarea::placeholder{color:#94a3b8}
+label{font-weight:650}
+input[type=checkbox],input[type=radio]{accent-color:#2563eb}
+select{cursor:pointer}
+form{max-width:100%}
+form button[type=submit]{min-height:44px}
+/* Study planners, syllabus, PYQ, notes, tests and analytics */
+.tabpanel.active{display:block;animation:mscPageIn .24s ease both}
+.tabpanel .card{height:auto}
+.tabpanel .grid{align-items:stretch}
+.topic-row,.slot{border-radius:12px;transition:background .18s,border-color .18s}
+.topic-row:hover,.slot:hover{background:#eff6ff}
+.dark .topic-row:hover,.dark .slot:hover{background:#172b47}
+.note{border:1px solid rgba(15,23,42,.06);box-shadow:0 8px 18px rgba(15,23,42,.08);transition:transform .2s,box-shadow .2s}
+.note:hover{transform:translateY(-3px) rotate(-.3deg);box-shadow:0 14px 26px rgba(15,23,42,.12)}
+table{border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:14px}
+th{font-weight:750}
+th,td{padding:11px 13px}
+tr:last-child td{border-bottom:0}
+.progress-ring{filter:drop-shadow(0 2px 3px rgba(37,99,235,.12))}
+.accordion{border-radius:15px;overflow:hidden}
+.accordion>button{width:100%;text-align:left}
+.accordion-content{padding-top:10px}
+#mockTests button,#pyq button,#notes button{border-radius:12px}
+/* Chat UI: retain message forms, listeners, and Firebase data behavior */
+#chat .card{overflow:hidden}
+.chat-hero{border-radius:24px!important}
+.chat-mode{min-height:66px}
+.chat-mode:not(.active):hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.32)}
+.chat-messages{padding:12px;background:linear-gradient(180deg,#f8faff,#f3f6fb);border:1px solid #e7edf6;border-radius:17px}
+.dark .chat-messages{background:#0b1729;border-color:#2a3b53}
+.chat-bubble{line-height:1.65}
+.chat-input{width:100%;min-height:48px}
+.chat-user{background:#fff}
+.dark .chat-user{background:#101d30}
+.chat-send{transition:transform .18s,filter .18s}
+.chat-send:hover{transform:translateY(-2px);filter:brightness(1.05)}
+/* Login and registration */
+#authLayer{backdrop-filter:blur(12px)}
+#authLayer>div{max-height:min(92vh,850px);overflow-y:auto;border-radius:28px!important;padding:clamp(22px,4vw,36px)!important}
+#authLayer h1{letter-spacing:-.04em}
+#authLayer form{display:grid;gap:12px}
+#authLayer input{min-height:48px;padding-inline:15px}
+#authLayer button{min-height:44px}
+#googleLoginBtn{background:#fff}
+#googleLoginBtn:hover{border-color:#93c5fd;background:#f8fbff}
+#authLayer #guestContinueBtn{background:#f1f5f9}
+/* Admin, metrics, tables and status */
+#admin .card{min-width:0}
+#admin [id^=adm]{font-variant-numeric:tabular-nums}
+#admin .card .text-3xl{letter-spacing:-.04em}
+#adminStatus{line-height:1.7}
+#admin button{border-radius:12px}
+/* Footer and utility elements */
+footer{color:#718096}
+hr{border-color:#e8edf5}
+.dark hr{border-color:#2a3b53}
+:focus-visible{outline:3px solid rgba(59,130,246,.45)!important;outline-offset:2px}
+@keyframes mscPageIn{from{opacity:.55;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(min-width:1024px){
+ main{padding-top:32px!important}
+ nav.flex.gap-1{top:76px}
+ .tabpanel>.grid{gap:22px}
+}
+@media(max-width:768px){
+ main{width:100%!important;padding:15px 13px 38px!important}
+ main>section{margin-bottom:18px}
+ .card{padding:16px!important;border-radius:18px!important}
+ header>div{width:100%!important;padding-inline:13px!important}
+ nav.flex.gap-1{top:65px;overflow-x:auto;scroll-snap-type:x proximity}
+ .navbtn{scroll-snap-align:start;flex:0 0 auto}
+ #authLayer{align-items:flex-end;padding:10px}
+ #authLayer>div{border-radius:24px 24px 16px 16px!important}
+ .chat-hero{border-radius:19px!important}
+}
+@media(max-width:420px){
+ main{padding-inline:10px!important}
+ .card{padding:14px!important}
+ .navbtn{font-size:11px;padding:9px 10px}
+ #authLayer>div{padding:21px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .tabpanel.active,.note,.card,button{animation:none!important;transition:none!important}
+}
+
+
+/* High-contrast exam countdown: readable on both light and dark themes */
+#dashboard #kpiExamDays{
+ display:inline-flex;align-items:center;min-height:46px;padding:3px 14px;
+ border-radius:12px;background:#fff1e6;color:#9a3412!important;
+ border:1px solid #fed7aa;font-size:clamp(1.55rem,2.5vw,2rem);
+ line-height:1.25;font-weight:900;letter-spacing:-.035em;
+}
+#dashboard #kpiExamName{display:block;color:#475569!important;font-weight:700;line-height:1.55}
+.dark #dashboard #kpiExamDays{background:#7c2d12;color:#fff7ed!important;border-color:#c2410c}
+.dark #dashboard #kpiExamName{color:#cbd5e1!important}
+#dashboard #heroDays{
+ display:inline-flex;align-items:center;justify-content:center;min-height:34px;
+ padding:2px 12px;border-radius:10px;background:#ea580c;color:#fff!important;
+ font-size:1.35rem;font-weight:900;line-height:1.3;box-shadow:0 5px 14px rgba(234,88,12,.25)
+}
+
+
+</style>
 </head>
 <body class="text-slate-800 dark:text-slate-100">
 
@@ -183,7 +404,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <div class="card p-5"><div class="flex items-center justify-between mb-4"><h3 class="font-bold">Daily study plan</h3><span class="text-xs text-slate-500" id="plannerDate"></span></div><div id="fullSchedule" class="space-y-2"></div></div>
  </section>
  
- <section id="resources" class="tabpanel space-y-5"><div class="card p-5"><h2 class="text-xl font-extrabold">Notes आणि PYQ PDF Library</h2><p class="text-sm text-slate-500 mt-1">विषयानुसार PDF Notes पाहा आणि डाउनलोड करा.</p><div id="resourceAdminTools" class="hidden mt-4 border-t pt-4"><form id="resourceUploadForm" class="grid sm:grid-cols-2 gap-3"><input id="resourceTitle" required maxlength="100" placeholder="PDF चे नाव" class="p-3 rounded-xl border bg-transparent"><select id="resourceSubject" class="p-3 rounded-xl border bg-transparent"><option>History</option><option>Geography</option><option>Polity</option><option>Economy</option><option>Science</option><option>Maths & Reasoning</option><option>Current Affairs</option><option>PYQ</option><option>Other</option></select><input id="resourceFile" required type="file" accept="application/pdf" class="sm:col-span-2 text-sm"><button class="sm:col-span-2 bg-orange-600 text-white rounded-xl p-3 font-bold">Upload PDF (20 MB पर्यंत)</button></form><p id="resourceUploadStatus" class="text-xs text-slate-500 mt-2"></p></div></div><div class="card p-4 grid sm:grid-cols-[1fr_220px] gap-2"><input id="resourceSearch" placeholder="PDF / विषय शोधा..." class="p-3 rounded-xl border bg-transparent"><select id="resourceFilter" class="p-3 rounded-xl border bg-transparent"><option>All</option><option>History</option><option>Geography</option><option>Polity</option><option>Economy</option><option>Science</option><option>Maths & Reasoning</option><option>Current Affairs</option><option>PYQ</option><option>Other</option></select></div><div id="resourceList" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">लोड होत आहे...</div></section>
+ <section id="resources" class="tabpanel space-y-5"><div class="card p-5"><div class="flex flex-wrap items-center justify-between gap-3"><div><h2 class="text-xl font-extrabold">Notes आणि PYQ PDF Library</h2><p class="text-sm text-slate-500 mt-1">विषयानुसार PDF Notes पाहा आणि डाउनलोड करा.</p></div><span class="text-xs font-bold rounded-full bg-blue-50 text-blue-800 px-3 py-2">PDF Library</span></div><div id="resourceAdminTools" class="hidden mt-4 border-t pt-4"><div class="rounded-2xl border border-blue-200 bg-blue-50/70 dark:bg-blue-950/25 dark:border-blue-900 p-4 mt-4"><div class="font-extrabold text-blue-900 dark:text-blue-200 mb-1">📄 Admin PDF Upload</div><p class="text-xs text-blue-800 dark:text-blue-300 mb-3">20 MB पर्यंत PDF अपलोड करा. अपलोड केलेली फाइल सर्व विद्यार्थ्यांना Library मध्ये दिसेल.</p><form id="resourceUploadForm" class="grid sm:grid-cols-2 gap-3"><input id="resourceTitle" required maxlength="100" placeholder="PDF चे नाव" class="p-3 rounded-xl border bg-transparent"><select id="resourceSubject" class="p-3 rounded-xl border bg-transparent"><option>History</option><option>Geography</option><option>Polity</option><option>Economy</option><option>Science</option><option>Maths & Reasoning</option><option>Current Affairs</option><option>PYQ</option><option>Other</option></select><input id="resourceFile" required type="file" accept="application/pdf" class="sm:col-span-2 text-sm"><button class="sm:col-span-2 bg-orange-600 text-white rounded-xl p-3 font-bold">Upload PDF (20 MB पर्यंत)</button></form><p id="resourceUploadStatus" role="status" aria-live="polite" class="text-sm font-semibold text-slate-700 dark:text-slate-200 mt-3"></p></div></div></div><div class="card p-4 grid sm:grid-cols-[1fr_220px] gap-2"><input id="resourceSearch" placeholder="PDF / विषय शोधा..." class="p-3 rounded-xl border bg-transparent"><select id="resourceFilter" class="p-3 rounded-xl border bg-transparent"><option>All</option><option>History</option><option>Geography</option><option>Polity</option><option>Economy</option><option>Science</option><option>Maths & Reasoning</option><option>Current Affairs</option><option>PYQ</option><option>Other</option></select></div><div id="resourceList" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">लोड होत आहे...</div></section>
  <section id="performance" class="tabpanel space-y-5"><div class="card p-5"><div class="flex justify-between gap-3 items-center"><div><h2 class="text-xl font-extrabold">Student Performance</h2><p class="text-sm text-slate-500">अभ्यास वेळ, पूर्ण Topics आणि सातत्य.</p></div><button id="syncProgressBtn" class="px-4 py-2 rounded-xl bg-orange-600 text-white text-sm">Sync</button></div><div id="myPerformance" class="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-4"></div></div><div class="card p-5"><h3 class="font-bold mb-2">🏆 Study Leaderboard</h3><div id="leaderboard" class="space-y-2 text-sm">लोड होत आहे...</div></div></section>
  <section id="tests" class="tabpanel space-y-5"><div class="card p-5"><h2 class="text-xl font-extrabold">MPSC Mock Test</h2><p class="text-sm text-slate-500">10 नमुना प्रश्न • 10 मिनिटे • योग्य +2, चुकीचे −0.5 गुण.</p><div id="mockTimer" class="text-sm font-bold text-orange-600 mt-2">वेळ: 10:00</div><div id="testStartPanel" class="mt-4"><button id="startMockTest" class="bg-orange-600 text-white rounded-xl px-5 py-3 font-bold">चाचणी सुरू करा</button></div><form id="mockTestForm" class="hidden mt-4 space-y-4"><div id="mockQuestions"></div><button class="w-full bg-orange-600 text-white rounded-xl p-3 font-bold">Submit Test</button></form><div id="mockResult" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/30"></div></div><div class="card p-5"><h3 class="font-bold mb-2">मागील निकाल</h3><div id="testHistory" class="text-sm text-slate-500">Login केल्यावर निकाल सेव्ह होतील.</div></div></section>
  <section id="notifications" class="tabpanel space-y-5"><div class="card p-5"><h2 class="text-xl font-extrabold">महत्त्वाच्या सूचना</h2><div id="announcementList" class="space-y-3 mt-4">सूचना लोड होत आहेत...</div></div></section>
@@ -280,6 +501,9 @@ function examCountdown(){
  const label=days===null?'तारीख सेट करा':(diff<0?'परीक्षा झाली':days+' दिवस');
  $('#heroDays').textContent=label;
  $('#examNameHero').textContent=exam.name||'MPSC परीक्षा';
+ if($('#homepageExamDays'))$('#homepageExamDays').textContent=days===null?'--':(diff<0?'0':String(days));
+ if($('#homepageExamName'))$('#homepageExamName').textContent=exam.name||'MPSC परीक्षा';
+ if($('#homepageExamDate'))$('#homepageExamDate').textContent=exam.date?('परीक्षा तारीख: '+new Date(exam.date+'T00:00:00+05:30').toLocaleDateString('mr-IN',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Kolkata'})):'परीक्षा तारीख सेट करा';
  if($('#kpiExamDays'))$('#kpiExamDays').textContent=label;
  if($('#kpiExamName'))$('#kpiExamName').textContent=(exam.name||'MPSC परीक्षा')+' • तारीख बदलण्यासाठी क्लिक करा';
  if($('#examCountdownText'))$('#examCountdownText').textContent=days===null?'परीक्षा तारीख सेट करा':(days+' दिवस बाकी');
@@ -322,7 +546,7 @@ init();
 
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
-import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import { getFirestore, collection, doc, setDoc, addDoc, deleteDoc, query, orderBy, limit, onSnapshot, serverTimestamp, where } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.86.0';
 const firebaseConfig={apiKey:'AIzaSyAjuHs17AWgGB523rHiZhrwBgZ3H0pY0r0',authDomain:'mpsc-study-circle.firebaseapp.com',databaseURL:'https://mpsc-study-circle-default-rtdb.asia-southeast1.firebasedatabase.app',projectId:'mpsc-study-circle',storageBucket:'mpsc-study-circle.firebasestorage.app',messagingSenderId:'790349973942',appId:'1:790349973942:web:d9fba09fbba2ef5eac9917'};
@@ -350,7 +574,8 @@ el('privateMessageForm').onsubmit=async e=>{e.preventDefault();const input=el('p
 const authLayer=el('authLayer'),authError=el('authError');
 function showAuthError(err){authError.textContent=err?.message||'Login करताना त्रुटी आली. Firebase Authentication सेटिंग तपासा.';authError.classList.remove('hidden');}
 function clearAuthError(){authError.textContent='';authError.classList.add('hidden');}
-el('googleLoginBtn').onclick=async()=>{clearAuthError();try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){showAuthError(e)}};
+el('googleLoginBtn').onclick=async()=>{clearAuthError();const provider=new GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});try{await signInWithPopup(auth,provider)}catch(e){if(e?.code==='auth/popup-blocked'||e?.code==='auth/operation-not-supported-in-this-environment'){try{await signInWithRedirect(auth,provider);return}catch(redirectError){showAuthError(redirectError);return}}if(e?.code==='auth/unauthorized-domain'){showAuthError(new Error('हा Preview domain Firebase मध्ये Authorized Domains मध्ये जोडलेला नाही. Firebase Console → Authentication → Settings → Authorized domains येथे '+location.hostname+' जोडा.'))}else{showAuthError(e)}console.error('Google login failed:',e)}};
+getRedirectResult(auth).catch(e=>{if(e?.code==='auth/unauthorized-domain'){showAuthError(new Error('हा domain Firebase Authorized Domains मध्ये जोडा: '+location.hostname))}else{showAuthError(e)}console.error('Google redirect login failed:',e)});
 el('emailLoginForm').onsubmit=async e=>{e.preventDefault();clearAuthError();const email=el('authEmail').value.trim(),password=el('authPassword').value;try{await signInWithEmailAndPassword(auth,email,password)}catch(err){showAuthError(err)}};
 el('emailRegisterForm').onsubmit=async e=>{e.preventDefault();clearAuthError();const name=el('registerName').value.trim(),email=el('registerEmail').value.trim(),password=el('registerPassword').value;if(!name){showAuthError(new Error('तुमचे नाव लिहा.'));return}try{localStorage.setItem('mpsc_chat_name',name);const cred=await createUserWithEmailAndPassword(auth,email,password);await updateProfile(cred.user,{displayName:name})}catch(err){showAuthError(err)}};
 el('showRegisterBtn').onclick=()=>{el('loginPanel').classList.add('hidden');el('registerPanel').classList.remove('hidden');clearAuthError()};
