@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f6f8fc">
+<meta name="theme-color" content="#0f172a">
 <title>MPSC Study Circle – Powered by Majhi_MPSC</title>
 <meta name="description" content="MPSC Study Circle – MPSC Group B आणि Group C परीक्षांसाठी Syllabus Tracker, PYQ, PDF Notes, Mock Tests आणि विद्यार्थी संवाद.">
 <meta name="keywords" content="MPSC, MPSC Group C, MPSC Group B, MPSC PYQ, MPSC Notes Marathi, Mock Test"><meta name="robots" content="index,follow"><link rel="canonical" href="https://mpsc-study-circle-professional-preview-kurduwadi.vercel.app/"><meta property="og:type" content="website"><meta property="og:title" content="MPSC Study Circle – Powered by Majhi_MPSC"><meta property="og:description" content="अभ्यास, PYQ, Notes, Mock Tests आणि विद्यार्थी संवाद एकाच ठिकाणी."><meta property="og:url" content="https://mpsc-study-circle-professional-preview-kurduwadi.vercel.app/"><meta name="twitter:card" content="summary"><link rel="manifest" href="/manifest.webmanifest">
@@ -259,7 +259,7 @@ hr{border-color:#e8edf5}
 
 </style>
 </head>
-<body class="text-slate-800">
+<body class="text-slate-800 dark:text-slate-100">
 
 <div id="authLayer" class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/95 p-4">
  <div class="w-full max-w-md rounded-3xl bg-white p-6 sm:p-8 shadow-2xl">
@@ -538,7 +538,8 @@ function deleteNote(id){if(confirm('ही note delete करायची?')){no
 let dragged=null;function dragNote(e,id){dragged=id;e.dataTransfer.effectAllowed='move'}function dropNote(e,id){e.preventDefault();let a=notes.findIndex(n=>n.id===dragged),b=notes.findIndex(n=>n.id===id);if(a<0||b<0)return;let [n]=notes.splice(a,1);notes.splice(b,0,n);write('notes',notes);renderNotes()}
 function switchTab(id){$$('.tabpanel').forEach(p=>p.classList.toggle('active',p.id===id));$$('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='planner')renderSchedule()}
 $$('.navbtn').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
-document.documentElement.classList.remove('dark');write('theme','light');$('#themeBtn').classList.add('hidden');
+$('#themeBtn').onclick=()=>{document.documentElement.classList.toggle('dark');let d=document.documentElement.classList.contains('dark');write('theme',d?'dark':'light');$('#themeIcon').setAttribute('data-lucide',d?'sun':'moon');lucide.createIcons()};
+if(read('theme','light')==='dark'){document.documentElement.classList.add('dark');$('#themeIcon').setAttribute('data-lucide','sun')}
 function init(){renderTimer();renderKPIs();renderSchedule();renderSubjects();renderNotes();lucide.createIcons();setInterval(()=>{renderSchedule()},30000)}
 init();
 </script>
