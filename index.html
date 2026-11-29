@@ -36,7 +36,34 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .chat-hero{background:radial-gradient(circle at 90% 10%,rgba(249,115,22,.38),transparent 35%),linear-gradient(125deg,#0f172a,#172554 58%,#1e293b);box-shadow:0 14px 35px rgba(15,23,42,.16)}
 .chat-mode{display:flex;align-items:center;gap:12px;text-align:left;padding:12px;border:1px solid rgba(255,255,255,.16);border-radius:15px;background:rgba(255,255,255,.07);color:#e2e8f0;transition:.2s}.chat-mode>span:first-child{font-size:23px}.chat-mode b{display:block;font-size:13px}.chat-mode small{display:block;color:#cbd5e1;font-size:10px;margin-top:2px}.chat-mode.active{background:#f97316;border-color:#fb923c;color:white;box-shadow:0 6px 18px rgba(249,115,22,.25)}.chat-mode.active small{color:#ffedd5}
 .chat-messages{height:390px;overflow-y:auto;scroll-behavior:smooth}.chat-bubble{max-width:min(86%,520px);padding:10px 13px;border-radius:18px;box-shadow:0 2px 8px rgba(15,23,42,.045);overflow-wrap:anywhere}.chat-bubble.mine{background:linear-gradient(135deg,#f97316,#ea580c);color:white;border-bottom-right-radius:5px}.chat-bubble.theirs{background:white;color:#1e293b;border:1px solid #e8edf4;border-bottom-left-radius:5px}.dark .chat-bubble.theirs{background:#1e293b;color:#e2e8f0;border-color:#334155}.chat-meta{display:flex;align-items:center;gap:10px;font-size:10px;margin-bottom:4px;opacity:.72}.chat-reply{font-size:10px;font-weight:700;opacity:.75;margin-top:7px;padding-top:5px;border-top:1px solid currentColor;text-align:right}
-.chat-input{resize:vertical;max-height:110px;min-height:44px;padding:12px 14px;border:1px solid #e2e8f0;border-radius:14px;background:#f8fafc;color:#0f172a;font-size:14px}.dark .chat-input{background:#0f172a;color:#e2e8f0;border-color:#334155}.chat-send{width:46px;height:44px;flex:none;border-radius:14px;background:#f97316;color:white;font-size:21px;font-weight:800;box-shadow:0 5px 12px rgba(249,115,22,.25)}.emoji-row{display:flex;gap:7px;overflow-x:auto}.emoji-row button{font-size:18px;padding:5px 8px;border-radius:9px;background:#f1f5f9}.dark .emoji-row button{background:#1e293b}.chat-user{width:100%;text-align:left;padding:11px;border:1px solid #e8edf4;border-radius:13px;transition:.15s}.chat-user:hover,.chat-user.selected{border-color:#fb923c;background:#fff7ed}.dark .chat-user{border-color:#334155}.dark .chat-user:hover,.dark .chat-user.selected{background:#3b2418}@media(max-width:640px){.chat-messages{height:55vh;min-height:300px;max-height:520px}.chat-bubble{max-width:92%}}</style>
+.chat-input{resize:vertical;max-height:110px;min-height:44px;padding:12px 14px;border:1px solid #e2e8f0;border-radius:14px;background:#f8fafc;color:#0f172a;font-size:14px}.dark .chat-input{background:#0f172a;color:#e2e8f0;border-color:#334155}.chat-send{width:46px;height:44px;flex:none;border-radius:14px;background:#f97316;color:white;font-size:21px;font-weight:800;box-shadow:0 5px 12px rgba(249,115,22,.25)}.emoji-row{display:flex;gap:7px;overflow-x:auto}.emoji-row button{font-size:18px;padding:5px 8px;border-radius:9px;background:#f1f5f9}.dark .emoji-row button{background:#1e293b}.chat-user{width:100%;text-align:left;padding:11px;border:1px solid #e8edf4;border-radius:13px;transition:.15s}.chat-user:hover,.chat-user.selected{border-color:#fb923c;background:#fff7ed}.dark .chat-user{border-color:#334155}.dark .chat-user:hover,.dark .chat-user.selected{background:#3b2418}@media(max-width:640px){.chat-messages{height:55vh;min-height:300px;max-height:520px}.chat-bubble{max-width:92%}}/* Premium mobile bottom navigation — isolated UI update */
+@media(max-width:767px){
+ body{padding-bottom:96px}
+ .top-tab-navigation{display:none!important}
+ .mobile-bottom-nav{
+  position:fixed;left:10px;right:10px;bottom:calc(9px + env(safe-area-inset-bottom));z-index:60;
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;gap:4px;
+  padding:9px 8px 8px;border:1px solid rgba(148,163,184,.2);border-radius:23px;
+  background:linear-gradient(145deg,rgba(8,24,53,.98),rgba(13,38,77,.98));
+  box-shadow:0 12px 36px rgba(2,12,35,.34),inset 0 1px 0 rgba(255,255,255,.08);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)
+ }
+ .mobile-bottom-nav .navbtn{position:relative;display:flex;min-width:0;min-height:58px;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:6px 2px;border:0;border-radius:15px;background:transparent;color:#aebed5;font-size:10px;font-weight:700;line-height:1.1;white-space:nowrap;transition:all .2s ease}
+ .mobile-bottom-nav .navbtn:before{content:"";position:absolute;top:-9px;left:50%;width:22px;height:3px;border-radius:0 0 5px 5px;background:transparent;transform:translateX(-50%);transition:background .2s ease}
+ .mobile-bottom-nav .navbtn i{display:block;width:20px;height:20px;margin:0!important;stroke-width:2.1}
+ .mobile-bottom-nav .navbtn span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+ .mobile-bottom-nav .navbtn.active{color:#fff;background:linear-gradient(180deg,rgba(249,115,22,.2),rgba(249,115,22,.07))}
+ .mobile-bottom-nav .navbtn.active:before{background:#fb923c}
+ .mobile-bottom-nav .navbtn.active i{color:#fb923c;filter:drop-shadow(0 2px 5px rgba(249,115,22,.25))}
+ .mobile-bottom-nav .navbtn:active{transform:scale(.94)}
+ .mobile-bottom-nav .chat-nav-item{min-height:66px;margin-top:-18px;color:#fff}
+ .mobile-bottom-nav .chat-nav-item i{width:43px;height:43px;padding:11px;border:3px solid rgba(8,24,53,.98);border-radius:16px;background:linear-gradient(145deg,#fb923c,#ea580c);color:#fff;stroke-width:2.3;box-shadow:0 6px 16px rgba(234,88,12,.4)}
+ .mobile-bottom-nav .chat-nav-item.active{background:transparent;color:#fdba74}
+ .mobile-bottom-nav .chat-nav-item.active:before{background:transparent}
+ .mobile-bottom-nav .chat-nav-item.active i{color:#fff;filter:none}
+}
+@media(min-width:768px){.mobile-bottom-nav{display:none}}
+</style>
 </head>
 <body class="text-slate-800 dark:text-slate-100">
 
@@ -122,7 +149,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   </div>
  </section>
 
- <nav class="flex gap-1 overflow-x-auto p-1 bg-slate-100 dark:bg-slate-900 rounded-2xl mb-5">
+ <nav class="top-tab-navigation flex gap-1 overflow-x-auto p-1 bg-slate-100 dark:bg-slate-900 rounded-2xl mb-5">
   <button class="navbtn active" data-tab="dashboard"><i data-lucide="layout-dashboard" class="w-4 h-4 inline mr-1"></i>Dashboard Overview</button>
   <button class="navbtn" data-tab="syllabus"><i data-lucide="book-open-check" class="w-4 h-4 inline mr-1"></i>Syllabus &amp; PYQs</button>
   <button class="navbtn" data-tab="planner"><i data-lucide="calendar-days" class="w-4 h-4 inline mr-1"></i>Timetable Planner</button>
@@ -216,6 +243,13 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
    <div class="grid lg:grid-cols-2 gap-5"><div class="card p-5"><h3 class="font-bold mb-3">सूचना प्रकाशित करा</h3><form id="announcementForm" class="space-y-2"><input id="announcementTitle" required maxlength="100" placeholder="सूचनेचे शीर्षक" class="w-full p-3 rounded-xl border bg-transparent"><textarea id="announcementBody" required maxlength="1200" rows="3" placeholder="सूचना लिहा" class="w-full p-3 rounded-xl border bg-transparent"></textarea><button class="bg-orange-600 text-white rounded-xl px-4 py-2">Publish</button></form><p id="announcementAdminStatus" class="text-xs mt-2"></p></div><div class="card p-5"><h3 class="font-bold mb-2">विद्यार्थी व्यवस्थापन</h3><div id="adminManageStudents" class="space-y-2 max-h-72 overflow-y-auto text-sm">लोड होत आहे...</div></div></div><div class="card p-5"><h3 class="font-bold mb-3">Public Chat Moderation</h3><div id="adminModeration" class="space-y-2 max-h-96 overflow-y-auto text-sm">लोड होत आहे...</div></div>
  </section>
 </main>
+<nav class="mobile-bottom-nav" aria-label="मुख्य नेव्हिगेशन">
+ <button class="navbtn active" data-tab="dashboard" aria-label="Dashboard"><i data-lucide="layout-dashboard"></i><span>Home</span></button>
+ <button class="navbtn" data-tab="syllabus" aria-label="Syllabus"><i data-lucide="book-open-check"></i><span>अभ्यास</span></button>
+ <button class="navbtn chat-nav-item" data-tab="community" aria-label="Chat"><i data-lucide="messages-square"></i><span>Chat</span></button>
+ <button class="navbtn" data-tab="tests" aria-label="Mock Test"><i data-lucide="clipboard-check"></i><span>Test</span></button>
+ <button class="navbtn" data-tab="performance" aria-label="Performance"><i data-lucide="chart-no-axes-combined"></i><span>प्रगती</span></button>
+</nav>
 </div>
 
 <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4">
