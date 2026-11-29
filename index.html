@@ -257,6 +257,16 @@ hr{border-color:#e8edf5}
 }
 
 
+/* Mobile bottom navigation */
+@media (max-width:767px){
+ body{padding-bottom:82px}
+ .top-tab-navigation{display:none!important}
+ .mobile-bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:rgba(7,21,47,.97);border-top:1px solid rgba(148,163,184,.22);box-shadow:0 -8px 28px rgba(2,12,35,.18);backdrop-filter:blur(16px)}
+ .mobile-bottom-nav .navbtn{display:flex;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:7px 2px;border-radius:12px;color:#cbd5e1;font-size:10px;font-weight:700;white-space:nowrap}
+ .mobile-bottom-nav .navbtn i{width:19px;height:19px;margin:0!important}
+ .mobile-bottom-nav .navbtn.active{background:rgba(249,115,22,.18);color:#fdba74}
+}
+@media (min-width:768px){.mobile-bottom-nav{display:none}}
 </style>
 </head>
 <body class="text-slate-800 dark:text-slate-100">
@@ -343,7 +353,7 @@ hr{border-color:#e8edf5}
   </div>
  </section>
 
- <nav class="flex gap-1 overflow-x-auto p-1 bg-slate-100 dark:bg-slate-900 rounded-2xl mb-5">
+ <nav class="top-tab-navigation flex gap-1 overflow-x-auto p-1 bg-slate-100 dark:bg-slate-900 rounded-2xl mb-5">
   <button class="navbtn active" data-tab="dashboard"><i data-lucide="layout-dashboard" class="w-4 h-4 inline mr-1"></i>Dashboard Overview</button>
   <button class="navbtn" data-tab="syllabus"><i data-lucide="book-open-check" class="w-4 h-4 inline mr-1"></i>Syllabus &amp; PYQs</button>
   <button class="navbtn" data-tab="planner"><i data-lucide="calendar-days" class="w-4 h-4 inline mr-1"></i>Timetable Planner</button>
@@ -469,6 +479,14 @@ hr{border-color:#e8edf5}
    <div class="grid lg:grid-cols-2 gap-5"><div class="card p-5"><h3 class="font-bold mb-3">सूचना प्रकाशित करा</h3><form id="announcementForm" class="space-y-2"><input id="announcementTitle" required maxlength="100" placeholder="सूचनेचे शीर्षक" class="w-full p-3 rounded-xl border bg-transparent"><textarea id="announcementBody" required maxlength="1200" rows="3" placeholder="सूचना लिहा" class="w-full p-3 rounded-xl border bg-transparent"></textarea><button class="bg-orange-600 text-white rounded-xl px-4 py-2">Publish</button></form><p id="announcementAdminStatus" class="text-xs mt-2"></p></div><div class="card p-5"><h3 class="font-bold mb-2">विद्यार्थी व्यवस्थापन</h3><div id="adminManageStudents" class="space-y-2 max-h-72 overflow-y-auto text-sm">लोड होत आहे...</div></div></div><div class="card p-5"><h3 class="font-bold mb-3">Public Chat Moderation</h3><div id="adminModeration" class="space-y-2 max-h-96 overflow-y-auto text-sm">लोड होत आहे...</div></div>
  </section>
 </main>
+
+<nav class="mobile-bottom-nav" aria-label="मुख्य नेव्हिगेशन">
+ <button class="navbtn active" data-tab="dashboard" aria-label="Dashboard"><i data-lucide="layout-dashboard"></i><span>Home</span></button>
+ <button class="navbtn" data-tab="syllabus" aria-label="Syllabus"><i data-lucide="book-open-check"></i><span>अभ्यास</span></button>
+ <button class="navbtn" data-tab="community" aria-label="Chat"><i data-lucide="messages-square"></i><span>Chat</span></button>
+ <button class="navbtn" data-tab="tests" aria-label="Mock Test"><i data-lucide="clipboard-check"></i><span>Test</span></button>
+ <button class="navbtn" data-tab="performance" aria-label="Performance"><i data-lucide="chart-no-axes-combined"></i><span>प्रगती</span></button>
+</nav>
 </div>
 
 <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4">
