@@ -111,6 +111,134 @@ input:focus,select:focus,textarea:focus{border-color:#60a5fa!important;box-shado
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
+
+/* ===== Premium full-site experience: all-section visual system (feature-safe) ===== */
+:root{
+ --msc-ink:#14233b;--msc-primary:#2457d6;--msc-primary-2:#3978f6;
+ --msc-accent:#f47721;--msc-line:#e4eaf3;--msc-surface:#fff;
+ --msc-radius:22px;--msc-elev:0 16px 42px rgba(20,45,85,.075);
+}
+*{box-sizing:border-box}
+body{letter-spacing:.002em}
+::selection{background:#dbeafe;color:#173b85}
+a{ text-underline-offset:3px }
+main{width:min(100% - 32px,1440px)!important}
+main>section{margin-bottom:26px}
+main section h2{font-weight:800;letter-spacing:-.025em}
+main section h3{font-weight:750;letter-spacing:-.015em}
+.card{padding:clamp(16px,2vw,25px);border-radius:var(--msc-radius)!important;background:linear-gradient(155deg,#fff 0%,#fcfdff 100%)!important}
+.dark .card{background:linear-gradient(155deg,#142239 0%,#101b2d 100%)!important}
+.card .text-slate-500,.card .text-gray-500{color:#718096}
+.dark .card .text-slate-500,.dark .card .text-gray-500{color:#a8b6ca}
+header{backdrop-filter:blur(18px) saturate(150%)}
+header>div{width:min(100% - 32px,1440px)!important}
+header .font-extrabold{letter-spacing:-.035em}
+header a,header button{border-radius:13px}
+header button:hover,header a:hover{transform:translateY(-1px)}
+/* Main navigation and page transitions */
+nav.flex.gap-1{display:flex;align-items:center;gap:6px!important;border-radius:18px!important;padding:8px!important}
+.navbtn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;font-weight:700}
+.navbtn.active{box-shadow:inset 0 0 0 1px rgba(37,99,235,.09),0 5px 14px rgba(37,99,235,.08)}
+/* Hero and dashboard */
+#dashboard>section:first-child,#dashboard>div:first-child{scroll-margin-top:120px}
+#dashboard .bg-gradient-to-r.from-slate-900{position:relative;isolation:isolate;overflow:hidden}
+#dashboard .bg-gradient-to-r.from-slate-900:after{content:"";position:absolute;z-index:-1;width:330px;height:330px;right:-100px;bottom:-190px;border-radius:50%;background:radial-gradient(circle,rgba(96,165,250,.24),transparent 68%)}
+#dashboard .card{position:relative;overflow:hidden}
+#dashboard .card:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,#3b82f6,#f97316);opacity:.0;transition:opacity .2s}
+#dashboard .card:hover:before{opacity:1}
+#dashboard .card .text-2xl,#dashboard .card .text-3xl{font-variant-numeric:tabular-nums}
+#dashboard .card button,#dashboard .card a{font-weight:700}
+/* Consistent controls across every module */
+button:not(.navbtn){font-weight:650}
+button:disabled{opacity:.55;cursor:not-allowed;transform:none!important}
+input,select,textarea{min-height:42px;background-color:#fbfcfe!important;color:#17243a}
+textarea{line-height:1.65}
+.dark input,.dark select,.dark textarea{background-color:#0c1728!important;color:#e5edf8}
+input::placeholder,textarea::placeholder{color:#94a3b8}
+label{font-weight:650}
+input[type=checkbox],input[type=radio]{accent-color:#2563eb}
+select{cursor:pointer}
+form{max-width:100%}
+form button[type=submit]{min-height:44px}
+/* Study planners, syllabus, PYQ, notes, tests and analytics */
+.tabpanel.active{display:block;animation:mscPageIn .24s ease both}
+.tabpanel .card{height:auto}
+.tabpanel .grid{align-items:stretch}
+.topic-row,.slot{border-radius:12px;transition:background .18s,border-color .18s}
+.topic-row:hover,.slot:hover{background:#eff6ff}
+.dark .topic-row:hover,.dark .slot:hover{background:#172b47}
+.note{border:1px solid rgba(15,23,42,.06);box-shadow:0 8px 18px rgba(15,23,42,.08);transition:transform .2s,box-shadow .2s}
+.note:hover{transform:translateY(-3px) rotate(-.3deg);box-shadow:0 14px 26px rgba(15,23,42,.12)}
+table{border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:14px}
+th{font-weight:750}
+th,td{padding:11px 13px}
+tr:last-child td{border-bottom:0}
+.progress-ring{filter:drop-shadow(0 2px 3px rgba(37,99,235,.12))}
+.accordion{border-radius:15px;overflow:hidden}
+.accordion>button{width:100%;text-align:left}
+.accordion-content{padding-top:10px}
+#mockTests button,#pyq button,#notes button{border-radius:12px}
+/* Chat UI: retain message forms, listeners, and Firebase data behavior */
+#chat .card{overflow:hidden}
+.chat-hero{border-radius:24px!important}
+.chat-mode{min-height:66px}
+.chat-mode:not(.active):hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.32)}
+.chat-messages{padding:12px;background:linear-gradient(180deg,#f8faff,#f3f6fb);border:1px solid #e7edf6;border-radius:17px}
+.dark .chat-messages{background:#0b1729;border-color:#2a3b53}
+.chat-bubble{line-height:1.65}
+.chat-input{width:100%;min-height:48px}
+.chat-user{background:#fff}
+.dark .chat-user{background:#101d30}
+.chat-send{transition:transform .18s,filter .18s}
+.chat-send:hover{transform:translateY(-2px);filter:brightness(1.05)}
+/* Login and registration */
+#authLayer{backdrop-filter:blur(12px)}
+#authLayer>div{max-height:min(92vh,850px);overflow-y:auto;border-radius:28px!important;padding:clamp(22px,4vw,36px)!important}
+#authLayer h1{letter-spacing:-.04em}
+#authLayer form{display:grid;gap:12px}
+#authLayer input{min-height:48px;padding-inline:15px}
+#authLayer button{min-height:44px}
+#googleLoginBtn{background:#fff}
+#googleLoginBtn:hover{border-color:#93c5fd;background:#f8fbff}
+#authLayer #guestContinueBtn{background:#f1f5f9}
+/* Admin, metrics, tables and status */
+#admin .card{min-width:0}
+#admin [id^=adm]{font-variant-numeric:tabular-nums}
+#admin .card .text-3xl{letter-spacing:-.04em}
+#adminStatus{line-height:1.7}
+#admin button{border-radius:12px}
+/* Footer and utility elements */
+footer{color:#718096}
+hr{border-color:#e8edf5}
+.dark hr{border-color:#2a3b53}
+:focus-visible{outline:3px solid rgba(59,130,246,.45)!important;outline-offset:2px}
+@keyframes mscPageIn{from{opacity:.55;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(min-width:1024px){
+ main{padding-top:32px!important}
+ nav.flex.gap-1{top:76px}
+ .tabpanel>.grid{gap:22px}
+}
+@media(max-width:768px){
+ main{width:100%!important;padding:15px 13px 38px!important}
+ main>section{margin-bottom:18px}
+ .card{padding:16px!important;border-radius:18px!important}
+ header>div{width:100%!important;padding-inline:13px!important}
+ nav.flex.gap-1{top:65px;overflow-x:auto;scroll-snap-type:x proximity}
+ .navbtn{scroll-snap-align:start;flex:0 0 auto}
+ #authLayer{align-items:flex-end;padding:10px}
+ #authLayer>div{border-radius:24px 24px 16px 16px!important}
+ .chat-hero{border-radius:19px!important}
+}
+@media(max-width:420px){
+ main{padding-inline:10px!important}
+ .card{padding:14px!important}
+ .navbtn{font-size:11px;padding:9px 10px}
+ #authLayer>div{padding:21px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .tabpanel.active,.note,.card,button{animation:none!important;transition:none!important}
+}
+
 </style>
 </head>
 <body class="text-slate-800 dark:text-slate-100">
