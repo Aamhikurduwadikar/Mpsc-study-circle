@@ -257,14 +257,44 @@ hr{border-color:#e8edf5}
 }
 
 
-/* Mobile bottom navigation */
+/* Premium mobile bottom navigation */
 @media (max-width:767px){
- body{padding-bottom:82px}
+ body{padding-bottom:96px}
  .top-tab-navigation{display:none!important}
- .mobile-bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:rgba(7,21,47,.97);border-top:1px solid rgba(148,163,184,.22);box-shadow:0 -8px 28px rgba(2,12,35,.18);backdrop-filter:blur(16px)}
- .mobile-bottom-nav .navbtn{display:flex;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:7px 2px;border-radius:12px;color:#cbd5e1;font-size:10px;font-weight:700;white-space:nowrap}
- .mobile-bottom-nav .navbtn i{width:19px;height:19px;margin:0!important}
- .mobile-bottom-nav .navbtn.active{background:rgba(249,115,22,.18);color:#fdba74}
+ .mobile-bottom-nav{
+  position:fixed;left:10px;right:10px;bottom:calc(9px + env(safe-area-inset-bottom));z-index:60;
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;gap:4px;
+  padding:9px 8px 8px;border:1px solid rgba(148,163,184,.2);border-radius:23px;
+  background:linear-gradient(145deg,rgba(8,24,53,.98),rgba(13,38,77,.98));
+  box-shadow:0 12px 36px rgba(2,12,35,.34),inset 0 1px 0 rgba(255,255,255,.08);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)
+ }
+ .mobile-bottom-nav .navbtn{
+  position:relative;display:flex;min-width:0;min-height:58px;flex-direction:column;
+  align-items:center;justify-content:center;gap:5px;padding:6px 2px;border:0;
+  border-radius:15px;background:transparent;color:#aebed5;font-size:10px;
+  font-weight:700;line-height:1.1;white-space:nowrap;transition:all .2s ease
+ }
+ .mobile-bottom-nav .navbtn:before{
+  content:"";position:absolute;top:-9px;left:50%;width:22px;height:3px;
+  border-radius:0 0 5px 5px;background:transparent;transform:translateX(-50%);
+  transition:background .2s ease
+ }
+ .mobile-bottom-nav .navbtn i{display:block;width:20px;height:20px;margin:0!important;stroke-width:2.1}
+ .mobile-bottom-nav .navbtn span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+ .mobile-bottom-nav .navbtn.active{color:#fff;background:linear-gradient(180deg,rgba(249,115,22,.2),rgba(249,115,22,.07))}
+ .mobile-bottom-nav .navbtn.active:before{background:#fb923c}
+ .mobile-bottom-nav .navbtn.active i{color:#fb923c;filter:drop-shadow(0 2px 5px rgba(249,115,22,.25))}
+ .mobile-bottom-nav .navbtn:active{transform:scale(.94)}
+ .mobile-bottom-nav .chat-nav-item{min-height:66px;margin-top:-18px;color:#fff}
+ .mobile-bottom-nav .chat-nav-item i{
+  width:43px;height:43px;padding:11px;border:3px solid rgba(8,24,53,.98);
+  border-radius:16px;background:linear-gradient(145deg,#fb923c,#ea580c);
+  color:#fff;stroke-width:2.3;box-shadow:0 6px 16px rgba(234,88,12,.4)
+ }
+ .mobile-bottom-nav .chat-nav-item.active{background:transparent;color:#fdba74}
+ .mobile-bottom-nav .chat-nav-item.active:before{background:transparent}
+ .mobile-bottom-nav .chat-nav-item.active i{color:#fff;filter:none}
 }
 @media (min-width:768px){.mobile-bottom-nav{display:none}}
 </style>
@@ -483,7 +513,7 @@ hr{border-color:#e8edf5}
 <nav class="mobile-bottom-nav" aria-label="मुख्य नेव्हिगेशन">
  <button class="navbtn active" data-tab="dashboard" aria-label="Dashboard"><i data-lucide="layout-dashboard"></i><span>Home</span></button>
  <button class="navbtn" data-tab="syllabus" aria-label="Syllabus"><i data-lucide="book-open-check"></i><span>अभ्यास</span></button>
- <button class="navbtn" data-tab="community" aria-label="Chat"><i data-lucide="messages-square"></i><span>Chat</span></button>
+ <button class="navbtn chat-nav-item" data-tab="community" aria-label="Chat"><i data-lucide="messages-square"></i><span>Chat</span></button>
  <button class="navbtn" data-tab="tests" aria-label="Mock Test"><i data-lucide="clipboard-check"></i><span>Test</span></button>
  <button class="navbtn" data-tab="performance" aria-label="Performance"><i data-lucide="chart-no-axes-combined"></i><span>प्रगती</span></button>
 </nav>
