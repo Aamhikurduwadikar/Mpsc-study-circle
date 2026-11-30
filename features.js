@@ -52,7 +52,7 @@ $('resourceUploadForm').onsubmit=async e=>{
   const totalBytes=files.reduce((n,x)=>n+x.file.size,0);
   queue.innerHTML=files.map((x,i)=>'<div id="resourceQueue_'+i+'" class="flex items-center justify-between gap-3 rounded-xl border border-slate-200 dark:border-slate-700 p-3 text-xs"><span class="min-w-0 truncate">'+esc(x.file.name)+'</span><span class="shrink-0 text-slate-500">प्रतीक्षेत</span></div>').join('');
   const subjectFallback=$('resourceSubject').value,exam=$('resourceExam').value,year=$('resourceYear').value;
-  let done=0,failed=0,uploadedBytes=0;
+  let done=0,failed=0;
   for(let i=0;i<files.length;i++){
    const item=files[i],f=item.file,row=$('resourceQueue_'+i),label=row?.querySelector('span:last-child');
    if(label)label.textContent='अपलोड होत आहे...';
@@ -63,9 +63,9 @@ $('resourceUploadForm').onsubmit=async e=>{
     const {data:publicData}=supabase.storage.from('mpsc-pdf-library').getPublicUrl(path);
     const inferredYear=(item.relativePath.match(/20(1[8-9]|2[0-6])/ )||[])[0]||year;
     await addDoc(collection(db,'studyResources'),{title:f.name.replace(/\.pdf$/i,''),subject:guessSubject(item.relativePath,subjectFallback),exam,year:inferredYear||'',path,url:publicData.publicUrl,storageProvider:'supabase',bucket:'mpsc-pdf-library',fileName:f.name,size:f.size,uploadedBy:user.uid,createdAt:serverTimestamp()});
-    done++;uploadedBytes+=f.size;if(label)label.textContent='✓ अपलोड पूर्ण';
+    done++;if(label)label.textContent='✓ अपलोड पूर्ण';
    }catch(err){failed++;if(label)label.textContent='✕ '+(err.message||'Failed').slice(0,70);console.error('PDF upload failed',f.name,err)}
-   status.textContent=(i+1)+' / '+files.length+' PDF प्रक्रिया पूर्ण • '+done+' यशस्वी • '+failed+' अयशस्वी • '+Math.round(uploadedBytes/1024/1024)+' MB सेव्ह';
+   status.textContent=(i+1)+' / '+files.length+' PDF प्रक्रिया पूर्ण • '+done+' यशस्वी • '+failed+' अयशस्वी';
   }
   status.textContent='पूर्ण! '+done+' PDF Library मध्ये जोडल्या.'+(failed?' '+failed+' फाइल्स अपलोड झाल्या नाहीत.':'');
   if(done===files.length){$('resourceUploadForm').reset();$('resourceFileSelection').textContent='अद्याप फाइल निवडलेली नाही.'}
