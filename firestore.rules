@@ -52,13 +52,22 @@ service cloud.firestore {
         && request.resource.data.title.size() <= 180
         && request.resource.data.fileName is string
         && request.resource.data.fileName.size() <= 180
-        && request.resource.data.subject is string
-        && request.resource.data.exam is string
+        && request.resource.data.subject in ['History','Geography','Polity','Economy','Science','Maths & Reasoning','Current Affairs','PYQ','Other']
+        && request.resource.data.exam in ['MPSC Group B','MPSC Group C','MPSC Combined','Police Bharti','Other']
+        && request.resource.data.year is string
         && request.resource.data.bucket == 'mpsc-pdf-library'
         && request.resource.data.storageProvider == 'supabase'
-        && request.resource.data.url is string
+        && request.resource.data.size is number
+        && request.resource.data.size > 0
+        && request.resource.data.size <= 20971520
         && request.resource.data.path is string
-        && request.resource.data.path.matches('^' + request.auth.uid + '/.*[.]pdf
+        && request.resource.data.path.matches('^' + request.auth.uid + '/.*[.]pdf')
+        && request.resource.data.url is string
+        && request.resource.data.url.matches('^https://vekfhinkqmdxiqbekhhs[.]supabase[.]co/storage/v1/object/public/mpsc-pdf-library/' + request.auth.uid + '/.*[.]pdf')
+        && request.resource.data.createdAt == request.time;
+      // Only Admin can edit or remove published library entries.
+      allow update, delete: if isAdmin();
+    }
     match /announcements/{announcementId} {
       allow read: if true;
       allow create, update, delete: if isAdmin();
