@@ -146,7 +146,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <div class="card p-5">
    <div class="flex justify-between items-center mb-3"><div><div class="font-bold">Pomodoro Focus</div><div class="text-xs text-slate-500 dark:text-slate-400">एकाग्रतेने अभ्यास करा</div></div><span class="text-xs bg-orange-100 dark:bg-orange-950 text-orange-700 dark:text-orange-300 px-2 py-1 rounded-lg" id="timerMode">Focus 25</span></div>
    <div class="flex items-center justify-center gap-5">
-    <div class="relative w-32 h-32">
+    <div class="relative w-32 h-32 cursor-pointer" role="button" tabindex="0" aria-label="पूर्ण स्क्रीन टाइमर उघडा" onclick="openFocusTimer()" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openFocusTimer()}">
      <svg viewBox="0 0 120 120" class="w-full h-full progress-ring"><circle cx="60" cy="60" r="51" fill="none" stroke="currentColor" class="text-slate-100 dark:text-slate-800" stroke-width="9"/><circle id="timerArc" cx="60" cy="60" r="51" fill="none" stroke="#f97316" stroke-width="9" stroke-linecap="round" stroke-dasharray="320.44" stroke-dashoffset="0"/></svg>
      <div class="absolute inset-0 grid place-content-center text-center"><div id="timerDisplay" class="text-2xl font-extrabold tabular-nums">25:00</div><div class="text-[10px] text-slate-500">MIN : SEC</div></div>
     </div>
@@ -159,7 +159,25 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   </div>
  </section>
 
- <nav class="top-tab-navigation flex gap-1 overflow-x-auto p-1 bg-slate-100 dark:bg-slate-900 rounded-2xl mb-5">
+ <div id="focusTimerOverlay" class="hidden fixed inset-0 z-[100] bg-slate-950 text-white flex flex-col items-center justify-center px-5 py-8" style="min-height:100dvh">
+ <button type="button" onclick="closeFocusTimer()" class="absolute top-5 right-5 rounded-full bg-white/10 px-4 py-3 text-sm font-bold">✕ बंद करा</button>
+ <div class="text-orange-300 text-sm font-bold tracking-widest uppercase mb-3">MPSC Study Circle · Focus Timer</div>
+ <div id="focusTimerMode" class="text-lg text-slate-300 mb-5">Focus 25</div>
+ <div id="focusTimerBig" class="font-extrabold tabular-nums tracking-tight text-center" style="font-size:clamp(5rem,22vw,12rem);line-height:1.1">25:00</div>
+ <div class="text-slate-400 text-sm mt-3">एकाग्रतेने अभ्यास करा</div>
+ <div class="grid grid-cols-3 gap-2 w-full max-w-md mt-9">
+  <button class="focus-preset rounded-xl bg-white/10 py-3 font-bold" data-min="25" data-label="Focus 25">25 मिनिटे</button>
+  <button class="focus-preset rounded-xl bg-white/10 py-3 font-bold" data-min="50" data-label="Deep work">50 मिनिटे</button>
+  <button class="focus-preset rounded-xl bg-white/10 py-3 font-bold" data-min="5" data-label="Break">5 मिनिटे</button>
+ </div>
+ <div class="flex gap-3 w-full max-w-md mt-5">
+  <button id="focusTimerStart" class="flex-1 rounded-xl bg-orange-600 py-4 text-lg font-extrabold">Start</button>
+  <button id="focusTimerReset" class="rounded-xl border border-white/20 px-5 py-4 font-bold">Reset</button>
+ </div>
+ <p class="text-xs text-slate-500 mt-6 text-center">पूर्ण झाल्यावर अभ्यास वेळ आपोआप नोंदवला जाईल.</p>
+</div>
+
+<nav class="top-tab-navigation flex gap-1 overflow-x-auto p-1 bg-slate-100 dark:bg-slate-900 rounded-2xl mb-5">
   <button class="navbtn active" data-tab="dashboard"><i data-lucide="layout-dashboard" class="w-4 h-4 inline mr-1"></i>Dashboard Overview</button>
   <button class="navbtn" data-tab="syllabus"><i data-lucide="book-open-check" class="w-4 h-4 inline mr-1"></i>Syllabus &amp; PYQs</button>
   <button class="navbtn" data-tab="planner"><i data-lucide="calendar-days" class="w-4 h-4 inline mr-1"></i>Timetable Planner</button>
@@ -372,10 +390,17 @@ setInterval(examCountdown,60000);examCountdown();
 function openModal(title,body,save){$('#modalTitle').textContent=title;$('#modalBody').innerHTML=body;$('#modalSave').onclick=save;$('#modal').classList.remove('hidden');$('#modal').classList.add('flex');lucide.createIcons()}
 function closeModal(){$('#modal').classList.add('hidden');$('#modal').classList.remove('flex')}
 function openExamModal(){openModal('Exam Countdown Settings',`<label class="block text-sm font-semibold">परीक्षेचे नाव<input id="examName" class="mt-1 w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-transparent p-3" value="${exam.name}"></label><label class="block text-sm font-semibold">परीक्षा तारीख<input id="examDate" type="date" class="mt-1 w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-transparent p-3" value="${exam.date}"></label>`,()=>{exam={name:$('#examName').value||'MPSC Exam',date:$('#examDate').value};write('exam',exam);examCountdown();closeModal()})}
-function renderTimer(){let m=Math.floor(remaining/60),s=remaining%60;$('#timerDisplay').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');let p=1-remaining/(timerMinutes*60);$('#timerArc').style.strokeDashoffset=320.44*p}
+function renderTimer(){let m=Math.floor(remaining/60),s=remaining%60,display=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');$('#timerDisplay').textContent=display;let big=$('#focusTimerBig');if(big)big.textContent=display;let mode=$('#focusTimerMode');if(mode)mode.textContent=$('#timerMode').textContent;let p=1-remaining/(timerMinutes*60);$('#timerArc').style.strokeDashoffset=320.44*p}
 $$('.preset').forEach(b=>b.onclick=()=>{if(running)return;$$('.preset').forEach(x=>x.classList.remove('bg-orange-100','text-orange-700'));b.classList.add('bg-orange-100','text-orange-700');timerMinutes=+b.dataset.min;remaining=timerMinutes*60;$('#timerMode').textContent=b.dataset.label;renderTimer()});
 $('#timerStart').onclick=()=>{if(running){clearInterval(timerInterval);running=false;$('#timerStart').textContent='Resume';return}running=true;$('#timerStart').textContent='Pause';timerInterval=setInterval(()=>{remaining--;renderTimer();if(remaining<=0){clearInterval(timerInterval);running=false;$('#timerStart').textContent='Start';completeTimer()}},1000)};
 $('#timerReset').onclick=()=>{clearInterval(timerInterval);running=false;remaining=timerMinutes*60;$('#timerStart').textContent='Start';renderTimer()};
+function openFocusTimer(){const el=$('#focusTimerOverlay');el.classList.remove('hidden');document.body.style.overflow='hidden';renderTimer();if(el.requestFullscreen){el.requestFullscreen().catch(()=>{})}}
+function closeFocusTimer(){const el=$('#focusTimerOverlay');el.classList.add('hidden');document.body.style.overflow='';if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{})}
+$('.focus-preset').forEach(b=>b.onclick=()=>{if(running)return;$('.preset').forEach(x=>x.classList.remove('bg-orange-100','text-orange-700'));const match=$('.preset').find(x=>+x.dataset.min===+b.dataset.min);if(match){match.classList.add('bg-orange-100','text-orange-700');}timerMinutes=+b.dataset.min;remaining=timerMinutes*60;$('#timerMode').textContent=b.dataset.label;renderTimer()});
+$('#focusTimerStart').onclick=()=>$('#timerStart').click();
+$('#focusTimerReset').onclick=()=>$('#timerReset').click();
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#focusTimerOverlay').classList.contains('hidden'))closeFocusTimer()});
+
 function completeTimer(){try{let ctx=new(window.AudioContext||window.webkitAudioContext)(),o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=660;g.gain.setValueAtTime(.08,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.7);o.start();o.stop(ctx.currentTime+.7)}catch(e){} if(timerMinutes!==5){let k=todayKey();study[k]=(study[k]||0)+timerMinutes;write('study',study);updateStreak();}renderKPIs();alert(timerMinutes===5?'Break पूर्ण! पुन्हा अभ्यासाला तयार व्हा.':'छान! Focus session पूर्ण झाला. अभ्यास वेळ नोंदवला आहे.')}
 function updateStreak(){let k=todayKey();if(streak.last!==k){let y=new Date();y.setDate(y.getDate()-1);let prev=y.toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});streak.days=streak.last===prev?streak.days+1:1;streak.last=k;write('streak',streak)}}
 function totals(){let all=subjects.flatMap(s=>s.topics.map((_,i)=>done[s.name+'_'+i]));let total=all.length,finished=all.filter(Boolean).length;return {total,finished,pct:total?Math.round(finished/total*100):0,pyq:Object.values(pyqs).reduce((a,b)=>a+b,0)}}
