@@ -45,7 +45,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
  .top-tab-navigation{display:none!important}
  .mobile-bottom-nav{
   position:fixed;left:10px;right:10px;bottom:calc(9px + env(safe-area-inset-bottom));z-index:60;
-  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;gap:4px;
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:end;gap:4px;
   padding:9px 8px 8px;border:1px solid rgba(148,163,184,.2);border-radius:23px;
   background:linear-gradient(145deg,rgba(8,24,53,.98),rgba(13,38,77,.98));
   box-shadow:0 12px 36px rgba(2,12,35,.34),inset 0 1px 0 rgba(255,255,255,.08);
@@ -186,6 +186,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
   <button class="navbtn" data-tab="resources">📚 Notes Library</button>
   <button class="navbtn" data-tab="performance">🏆 Performance</button>
   <button class="navbtn" data-tab="tests">📝 Mock Tests</button>
+  <button class="navbtn" data-tab="practice-tools">🧠 Quick Practice</button>
   <button class="navbtn" data-tab="notifications">🔔 Notifications</button>
  </nav>
 
@@ -310,6 +311,38 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 
    <div class="grid lg:grid-cols-2 gap-5"><div class="card p-5"><h3 class="font-bold mb-3">सूचना प्रकाशित करा</h3><form id="announcementForm" class="space-y-2"><input id="announcementTitle" required maxlength="100" placeholder="सूचनेचे शीर्षक" class="w-full p-3 rounded-xl border bg-transparent"><textarea id="announcementBody" required maxlength="1200" rows="3" placeholder="सूचना लिहा" class="w-full p-3 rounded-xl border bg-transparent"></textarea><button class="bg-orange-600 text-white rounded-xl px-4 py-2">Publish</button></form><p id="announcementAdminStatus" class="text-xs mt-2"></p></div><div class="card p-5"><h3 class="font-bold mb-2">विद्यार्थी व्यवस्थापन</h3><div id="adminManageStudents" class="space-y-2 max-h-72 overflow-y-auto text-sm">लोड होत आहे...</div></div></div><div class="card p-5"><h3 class="font-bold mb-3">Public Chat Moderation</h3><div id="adminModeration" class="space-y-2 max-h-96 overflow-y-auto text-sm">लोड होत आहे...</div></div>
  </section>
+ 
+ <section id="practice-tools" class="tabpanel space-y-5">
+  <div class="rounded-3xl p-5 sm:p-7 text-white" style="background:linear-gradient(125deg,#172554,#1d4ed8 60%,#7c3aed)">
+   <div class="text-xs font-bold tracking-widest text-blue-100">MPSC STUDY CIRCLE • PRACTICE ZONE</div>
+   <h2 class="text-2xl sm:text-3xl font-extrabold mt-2">दैनिक सराव आणि स्मरणशक्ती</h2>
+   <p class="text-blue-100 mt-2 text-sm">Quick Quiz, Flashcards आणि महत्त्वाच्या ऐतिहासिक तारखा — एकाच ठिकाणी.</p>
+  </div>
+  <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+   <div class="card p-5">
+    <div class="flex items-center justify-between gap-3"><h3 class="font-bold text-lg">⚡ सराव चाचणी</h3><span id="practice-progress" class="text-xs text-slate-500">प्रश्न 1 / 5</span></div>
+    <div class="h-2 bg-slate-100 dark:bg-slate-800 rounded-full my-3 overflow-hidden"><div id="practice-bar" class="h-full bg-orange-500 rounded-full" style="width:20%"></div></div>
+    <div id="practice-question" class="font-bold my-4">प्रश्न लोड होत आहे...</div><div id="practice-options" class="grid gap-2"></div>
+    <div id="practice-feedback" class="text-sm mt-3" aria-live="polite"></div>
+    <button id="practice-restart" class="hidden mt-4 rounded-xl bg-orange-600 text-white px-4 py-2 font-semibold">पुन्हा सोडवा</button>
+   </div>
+   <div class="card p-5">
+    <h3 class="font-bold text-lg mb-1">🗂️ विषयानुसार Quick Quiz</h3><p class="text-xs text-slate-500 mb-3">विषय निवडा आणि प्रश्न सोडवा.</p>
+    <div id="practice-subjects" class="flex flex-wrap gap-2"></div><div id="practice-subject-quiz" class="mt-4 text-sm text-slate-500">विषय निवडा.</div>
+   </div>
+   <div class="card p-5">
+    <h3 class="font-bold text-lg mb-1">🧠 Flashcards</h3><p class="text-xs text-slate-500 mb-3">कार्डवर क्लिक करून उत्तर पाहा.</p>
+    <button id="practice-flashcard" class="w-full min-h-36 rounded-2xl border-2 border-orange-300 bg-orange-50 dark:bg-slate-800 p-5 text-center"><small id="practice-flash-category" class="block text-slate-500">इतिहास</small><strong id="practice-flash-text" class="block text-lg mt-2 text-slate-900 dark:text-white">महाराष्ट्र राज्याची स्थापना</strong><span class="block text-xs text-slate-500 mt-3">उत्तर पाहण्यासाठी क्लिक करा</span></button>
+    <div class="flex justify-between mt-3"><button id="practice-flash-prev" class="px-3 py-2 rounded-lg border">← मागे</button><span id="practice-flash-count" class="text-xs text-slate-500 self-center"></span><button id="practice-flash-next" class="px-3 py-2 rounded-lg border">पुढे →</button></div>
+   </div>
+   <div class="card p-5">
+    <h3 class="font-bold text-lg mb-1">📅 महत्त्वाच्या तारखा – Timeline</h3><p class="text-xs text-slate-500 mb-3">स्पर्धा परीक्षांसाठी महत्त्वाच्या घटना.</p>
+    <div id="practice-timeline-filters" class="flex flex-wrap gap-2 mb-3"></div><ol id="practice-timeline" class="space-y-3 border-l-2 border-orange-400 pl-5 ml-2"></ol>
+   </div>
+  </div>
+  <div class="card p-5"><h3 class="font-bold">💡 रोजचा अभ्यास मुद्दा</h3><p id="practice-daily-fact" class="mt-2 text-slate-600 dark:text-slate-300"></p><p class="text-xs text-slate-400 mt-2">अभ्यासासाठी दिलेले मुद्दे अधिकृत स्रोत/पाठ्यपुस्तकातून पडताळा.</p></div>
+ </section>
+
 </main>
 <nav class="mobile-bottom-nav" aria-label="मुख्य नेव्हिगेशन">
  <button class="navbtn active" data-tab="dashboard" aria-label="Dashboard"><i data-lucide="layout-dashboard"></i><span>Home</span></button>
@@ -317,6 +350,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
  <button class="navbtn chat-nav-item" data-tab="community" aria-label="Chat"><i data-lucide="messages-square"></i><span>Chat</span></button>
  <button class="navbtn" data-tab="tests" aria-label="Mock Test"><i data-lucide="clipboard-check"></i><span>Test</span></button>
  <button class="navbtn" data-tab="performance" aria-label="Performance"><i data-lucide="chart-no-axes-combined"></i><span>प्रगती</span></button>
+ <button class="navbtn" data-tab="practice-tools" aria-label="Quick Practice"><i data-lucide="brain"></i><span>सराव</span></button>
 </nav>
 </div>
 
@@ -531,6 +565,47 @@ async function loadAdmin(){if(!isAdmin(adminUser)){ $a('adminStatus').textConten
 $a('adminRefreshBtn').addEventListener('click',loadAdmin);
 const oldSwitch=window.switchTab;window.switchTab=function(id){if(id==='admin'&&!isAdmin(adminUser)){alert('Admin access आवश्यक आहे.');return}oldSwitch(id);if(id==='admin')loadAdmin()};
 </script>
+ 
+<script>
+(function(){
+ const root=document.getElementById('practice-tools'); if(!root)return;
+ const questions=[
+ ['महाराष्ट्र राज्याची स्थापना कधी झाली?',['१ मे १९६०','१५ ऑगस्ट १९४७','२६ जानेवारी १९५०','१ नोव्हेंबर १९५६'],0],
+ ['महाराष्ट्राचे पहिले मुख्यमंत्री कोण होते?',['वसंतराव नाईक','यशवंतराव चव्हाण','शंकरराव चव्हाण','वसंतदादा पाटील'],1],
+ ['भारताचे संविधान केव्हा लागू झाले?',['१५ ऑगस्ट १९४७','२६ नोव्हेंबर १९४९','२६ जानेवारी १९५०','१ मे १९६०'],2],
+ ['महाराष्ट्रातील सर्वात लांब नदी कोणती?',['कृष्णा','भीमा','तापी','गोदावरी'],3],
+ ['संविधानाच्या मसुदा समितीचे अध्यक्ष कोण होते?',['डॉ. राजेंद्र प्रसाद','पंडित नेहरू','डॉ. बाबासाहेब आंबेडकर','सरदार पटेल'],2]
+ ];
+ let qi=0,score=0,locked=false;
+ const $=id=>document.getElementById(id);
+ function renderQuestion(){
+  locked=false; $('practice-feedback').textContent=''; $('practice-restart').classList.add('hidden');
+  if(qi>=questions.length){$('practice-question').textContent='चाचणी पूर्ण! तुमचा स्कोअर: '+score+' / '+questions.length;$('practice-options').innerHTML='';$('practice-progress').textContent='पूर्ण';$('practice-bar').style.width='100%';$('practice-restart').classList.remove('hidden');return;}
+  const q=questions[qi];$('practice-progress').textContent='प्रश्न '+(qi+1)+' / '+questions.length;$('practice-bar').style.width=((qi+1)/questions.length*100)+'%';$('practice-question').textContent=q[0];$('practice-options').innerHTML='';
+  q[1].forEach((label,index)=>{const b=document.createElement('button');b.type='button';b.className='w-full text-left p-3 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-orange-400';b.textContent=label;b.addEventListener('click',()=>{if(locked)return;locked=true;const ok=index===q[2];if(ok)score++;b.classList.add(ok?'bg-emerald-100':'bg-rose-100');Array.from($('practice-options').children).forEach((x,j)=>{x.disabled=true;if(j===q[2])x.classList.add('border-emerald-500','bg-emerald-50')});$('practice-feedback').textContent=ok?'बरोबर उत्तर!':'योग्य उत्तर: '+q[1][q[2]];setTimeout(()=>{qi++;renderQuestion()},950)});$('practice-options').appendChild(b)});
+ }
+ $('practice-restart').addEventListener('click',()=>{qi=0;score=0;renderQuestion()});renderQuestion();
+ const subjectData={
+ 'इतिहास':[['सत्यशोधक समाजाची स्थापना कोणी केली?',['महात्मा फुले','आगरकर','रानडे','टिळक'],0],['भारतीय राष्ट्रीय काँग्रेसची स्थापना कोणत्या वर्षी झाली?',['१८५७','१८८५','१९०५','१९१९'],1]],
+ 'भूगोल':[['महाराष्ट्रातील सर्वात उंच शिखर कोणते?',['साल्हेर','कळसूबाई','तोरणा','महाबळेश्वर'],1],['जायकवाडी धरण कोणत्या नदीवर आहे?',['कृष्णा','गोदावरी','भीमा','तापी'],1]],
+ 'राज्यव्यवस्था':[['मूलभूत हक्क कोणत्या भागात आहेत?',['भाग २','भाग ३','भाग ४','भाग ५'],1],['कलम ३२४ कशाशी संबंधित आहे?',['निवडणूक आयोग','वित्त आयोग','लोकसेवा आयोग','नीती आयोग'],0]],
+ 'अर्थव्यवस्था':[['RBI ची स्थापना कोणत्या वर्षी झाली?',['१९३५','१९४७','१९५०','१९६९'],0],['GST केव्हा लागू झाला?',['१ एप्रिल २०१६','१ जुलै २०१७','१ जानेवारी २०१८','२६ जानेवारी २०१७'],1]]
+ };
+ let subScore=0,subAt=0,subCurrent=[];
+ Object.keys(subjectData).forEach(name=>{const b=document.createElement('button');b.className='px-3 py-2 rounded-xl border text-sm';b.textContent=name;b.addEventListener('click',()=>{subCurrent=subjectData[name];subAt=0;subScore=0;renderSub();});$('practice-subjects').appendChild(b)});
+ function renderSub(){if(subAt>=subCurrent.length){$('practice-subject-quiz').textContent='स्कोअर: '+subScore+' / '+subCurrent.length+' — विषय पूर्ण!';return;}const q=subCurrent[subAt],box=$('practice-subject-quiz');box.innerHTML='';const title=document.createElement('p');title.className='font-bold mb-3';title.textContent=(subAt+1)+'. '+q[0];box.appendChild(title);q[1].forEach((v,i)=>{const b=document.createElement('button');b.className='block w-full text-left p-2 my-1 rounded-lg border';b.textContent=v;b.addEventListener('click',()=>{if(b.disabled)return;Array.from(box.querySelectorAll('button')).forEach(x=>x.disabled=true);if(i===q[2])subScore++;b.classList.add(i===q[2]?'bg-emerald-100':'bg-rose-100');setTimeout(()=>{subAt++;renderSub()},700)});box.appendChild(b)})}
+ const cards=[['महाराष्ट्र राज्याची स्थापना','१ मे १९६०','महाराष्ट्र'],['महाराष्ट्राचे पहिले मुख्यमंत्री','यशवंतराव चव्हाण','महाराष्ट्र'],['सत्यशोधक समाजाची स्थापना','१८७३ – महात्मा फुले','इतिहास'],['मूलभूत हक्क','भाग ३ (कलम १२ ते ३५)','राज्यव्यवस्था'],['मूलभूत कर्तव्ये','भाग ४-अ (कलम ५१-अ)','राज्यव्यवस्था'],['महाराष्ट्रातील सर्वात उंच शिखर','कळसूबाई','भूगोल'],['RBI ची स्थापना','१९३५','अर्थव्यवस्था']];
+ let ci=0,flipped=false;
+ function renderCard(){const c=cards[ci];$('practice-flash-category').textContent=flipped?'उत्तर':c[2];$('practice-flash-text').textContent=flipped?c[1]:c[0];$('practice-flash-count').textContent=(ci+1)+' / '+cards.length;}
+ $('practice-flashcard').addEventListener('click',()=>{flipped=!flipped;renderCard()});$('practice-flash-prev').addEventListener('click',()=>{ci=(ci-1+cards.length)%cards.length;flipped=false;renderCard()});$('practice-flash-next').addEventListener('click',()=>{ci=(ci+1)%cards.length;flipped=false;renderCard()});renderCard();
+ const events=[['१६७४','रायगडावर शिवराज्याभिषेक','महाराष्ट्र'],['१८४८','महात्मा फुले यांनी पुण्यात मुलींची शाळा सुरू केली','महाराष्ट्र'],['१८७३','सत्यशोधक समाजाची स्थापना','महाराष्ट्र'],['१८८५','भारतीय राष्ट्रीय काँग्रेसची स्थापना','भारत'],['१९२७','महाड चवदार तळे सत्याग्रह','महाराष्ट्र'],['१९३०','दांडी यात्रा – मिठाचा सत्याग्रह','भारत'],['१९४२','चले जाव आंदोलन','भारत'],['१९४७','भारताला स्वातंत्र्य','भारत'],['१९४९','संविधान स्वीकृत','संविधान'],['१९५०','संविधान लागू','संविधान'],['१९६०','महाराष्ट्र राज्याची स्थापना','महाराष्ट्र']];
+ let filter='सर्व';
+ ['सर्व','महाराष्ट्र','भारत','संविधान'].forEach(f=>{const b=document.createElement('button');b.className='px-3 py-1.5 rounded-lg border text-xs';b.textContent=f;b.addEventListener('click',()=>{filter=f;renderTimeline()});$('practice-timeline-filters').appendChild(b)});
+ function renderTimeline(){$('practice-timeline').innerHTML='';events.filter(e=>filter==='सर्व'||e[2]===filter).forEach(e=>{const li=document.createElement('li');li.innerHTML='<b class="text-orange-600"></b><div class="font-semibold"></div><small class="text-slate-500"></small>';li.children[0].textContent=e[0];li.children[1].textContent=e[1];li.children[2].textContent=e[2];$('practice-timeline').appendChild(li)})}renderTimeline();
+ const facts=['१ मे १९६० रोजी महाराष्ट्र राज्याची स्थापना झाली.','भारताचे संविधान २६ जानेवारी १९५० रोजी लागू झाले.','गोदावरी ही महाराष्ट्रातील सर्वात लांब नदी आहे.','यशवंतराव चव्हाण हे महाराष्ट्राचे पहिले मुख्यमंत्री होते.','महाराष्ट्र विधानसभेत २८८ सदस्य असतात.'];$('practice-daily-fact').textContent=facts[Math.floor(Date.now()/86400000)%facts.length];
+})();
+</script>
+
 <script type="module" src="/features.js"></script>
 </body>
 </html>
