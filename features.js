@@ -91,3 +91,43 @@ async function testHistory(){if(!user){$('testHistory').textContent='निक�
 $('tests').addEventListener('click',testHistory);
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(console.warn));
 let promptEvent=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;$('installAppBtn').classList.remove('hidden')});$('installAppBtn').onclick=async()=>{if(!promptEvent)return;promptEvent.prompt();await promptEvent.userChoice;promptEvent=null;$('installAppBtn').classList.add('hidden')};
+
+
+// Premium realistic 3D visual layer — keeps the existing MPSC tools and Firebase flows intact.
+(() => {
+  if (document.getElementById('mpsc-realistic-3d')) return;
+  const style = document.createElement('style');
+  style.id = 'mpsc-realistic-3d';
+  style.textContent = `
+    :root { --mpsc-ink:#101d35; --mpsc-copper:#d97732; --mpsc-paper:#f2f4f7; }
+    body { background:radial-gradient(ellipse at 12% 0%,rgba(218,226,238,.72),transparent 38%),linear-gradient(180deg,#f5f6f8 0%,#edf1f5 100%) !important; }
+    header.sticky { background:rgba(13,25,45,.96)!important; color:#f8fafc!important; border-color:rgba(255,255,255,.1)!important; box-shadow:0 8px 28px rgba(7,18,36,.22); }
+    header.sticky .text-slate-500, header.sticky .text-slate-400 { color:#b7c3d4!important; }
+    header.sticky button:not(#loginOpenBtn), header.sticky a { border-color:rgba(255,255,255,.14); }
+    main { perspective:1400px; }
+    .card { position:relative; overflow:hidden; border:1px solid rgba(255,255,255,.88)!important; background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(244,247,250,.96))!important; box-shadow:0 2px 4px rgba(16,29,53,.025),0 12px 28px rgba(16,29,53,.065),0 28px 55px rgba(16,29,53,.035)!important; transform:translateZ(0); transition:transform .28s cubic-bezier(.2,.75,.25,1),box-shadow .28s ease,border-color .28s ease; }
+    .card:hover { transform:translateY(-4px) rotateX(.45deg); box-shadow:0 5px 10px rgba(16,29,53,.04),0 20px 38px rgba(16,29,53,.105),0 36px 65px rgba(16,29,53,.055)!important; border-color:rgba(217,119,50,.25)!important; }
+    .dark body { background:radial-gradient(ellipse at 15% 0%,rgba(35,55,82,.55),transparent 42%),linear-gradient(180deg,#0b1423,#101b2d)!important; }
+    .dark .card { background:linear-gradient(145deg,#17253a,#111c2d)!important; border-color:rgba(148,163,184,.15)!important; box-shadow:0 12px 30px rgba(0,0,0,.22),0 28px 55px rgba(0,0,0,.18)!important; }
+    main > section:first-child { align-items:stretch; }
+    main > section:first-child > div:first-child { isolation:isolate; min-height:250px; display:flex; align-items:center; background:linear-gradient(120deg,#101d35 0%,#172b49 55%,#263d59 100%)!important; box-shadow:0 18px 35px rgba(13,29,53,.2),0 35px 65px rgba(13,29,53,.12)!important; }
+    main > section:first-child > div:first-child:before { content:"";position:absolute;z-index:-1;width:270px;height:270px;right:7%;top:-110px;border-radius:42% 58% 64% 36%;transform:rotate(28deg);background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.2);box-shadow:inset 12px 12px 28px rgba(255,255,255,.08),18px 28px 45px rgba(0,0,0,.16); }
+    main > section:first-child > div:first-child:after { content:"";position:absolute;z-index:-1;width:150px;height:150px;right:20%;bottom:-100px;border-radius:50%;background:linear-gradient(145deg,rgba(217,119,50,.5),rgba(217,119,50,.02));filter:blur(1px); }
+    main > section:first-child > div:first-child .relative { z-index:1; }
+    .navbtn { transition:transform .18s ease,background .18s ease,box-shadow .18s ease; }
+    .navbtn:hover { transform:translateY(-2px); }
+    button, a { -webkit-tap-highlight-color:transparent; }
+    button:not(:disabled) { transition:filter .18s ease,transform .18s ease,box-shadow .18s ease; }
+    button:not(:disabled):active { transform:translateY(1px) scale(.985); }
+    input,select,textarea { box-shadow:inset 0 1px 2px rgba(16,29,53,.035); }
+    .progress-ring { filter:drop-shadow(0 5px 8px rgba(217,119,50,.13)); }
+    @media(max-width:767px) {
+      main > section:first-child > div:first-child { min-height:225px; }
+      .card:hover { transform:none; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      *,*:before,*:after { scroll-behavior:auto!important; transition:none!important; animation:none!important; }
+    }
+  `;
+  document.head.appendChild(style);
+})();
