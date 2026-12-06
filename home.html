@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1d38">
+<title>MPSC Study Circle | अभ्यासाला नवी दिशा</title>
+<meta name="description" content="MPSC Group B आणि Group C परीक्षेच्या तयारीसाठी अभ्यासक्रम, नोट्स, PYQ, सराव चाचण्या आणि अभ्यास नियोजन.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800;900&display=swap');
+:root{--navy:#0b1d38;--blue:#1265a5;--sky:#69c9ed;--orange:#f28a35;--ink:#172b45;--muted:#64748b;--line:#dce7f2;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:'Hind Vadodara',sans-serif;color:var(--ink);background:radial-gradient(ellipse at 78% 8%,#e0f3ff 0,transparent 28%),linear-gradient(180deg,#f6faff,#edf3fa);overflow-x:hidden}
+a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+header{height:78px;display:flex;align-items:center;position:sticky;top:0;z-index:20;background:rgba(248,251,255,.84);backdrop-filter:blur(18px);border-bottom:1px solid rgba(202,219,237,.72)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;font:800 17px Manrope,'Hind Vadodara',sans-serif;color:#102c4c;letter-spacing:-.5px}
+.brandmark{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:white;font:900 18px Manrope;background:linear-gradient(145deg,#37a6dc,#07518c);box-shadow:0 7px 0 #073b68,0 12px 20px #0b4d7b40,inset 0 1px 0 #ffffff90;transform:perspective(200px) rotateY(-12deg) rotateX(7deg)}
+.links{display:flex;align-items:center;gap:27px;font-size:14px;font-weight:600;color:#53677e}.links a:hover{color:#0d70b5}.navcta,.btn{border:0;border-radius:13px;padding:12px 20px;font:700 14px 'Hind Vadodara';cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.22s}
+.navcta,.primary{color:#fff;background:linear-gradient(135deg,#1785c9,#07528e);box-shadow:0 5px 0 #073d6b,0 10px 18px #0d619044,inset 0 1px 0 #ffffff65}.navcta:hover,.primary:hover{transform:translateY(-3px);box-shadow:0 8px 0 #073d6b,0 16px 25px #0d619044}
+.hero{padding:76px 0 62px;display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center;min-height:555px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 13px;border:1px solid #c9e2f3;border-radius:30px;background:#ffffffb8;color:#17649a;font-size:12px;font-weight:800;letter-spacing:.4px}
+.dot{width:7px;height:7px;background:#f28a35;border-radius:50%;box-shadow:0 0 0 4px #f28a3525}
+h1{font-size:clamp(38px,5.2vw,64px);line-height:1.12;letter-spacing:-1.7px;color:#102744;margin:21px 0 18px;font-weight:800}
+h1 em{font-style:normal;color:#1676b5;position:relative;white-space:nowrap}h1 em:after{content:"";position:absolute;left:0;bottom:-4px;width:100%;height:7px;background:#f5a35e55;border-radius:100%;transform:rotate(-2deg)}
+.lead{font-size:17px;line-height:1.8;color:#5c6f84;max-width:560px;margin:0 0 27px}
+.actions{display:flex;gap:14px;flex-wrap:wrap}.btn{padding:14px 22px;font-size:15px}.secondary{background:#fff;color:#17486f;border:1px solid #cbdceb;box-shadow:0 5px 0 #dce7f2,0 10px 18px #173e5b12}.secondary:hover{transform:translateY(-3px);box-shadow:0 8px 0 #dce7f2,0 15px 22px #173e5b18}
+.trust{display:flex;align-items:center;gap:13px;margin-top:30px;color:#728398;font-size:12px}.avatars{display:flex}.avatars span{width:28px;height:28px;border:2px solid #f4f8fc;border-radius:50%;display:grid;place-items:center;background:#d6ecfa;margin-left:-6px;font-size:12px}.avatars span:first-child{margin:0}
+.visual{height:430px;position:relative;perspective:1100px;display:grid;place-items:center}
+.visual:before{content:"";position:absolute;width:355px;height:355px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0,#c9e9fb 30%,#8dc9ec 60%,#4c94c7 100%);box-shadow:inset -24px -30px 45px #164d7a30,0 35px 60px #185b8b25;transform:translateZ(-55px)}
+.orbit{position:absolute;width:420px;height:210px;border:1px solid #3c9acb55;border-radius:50%;transform:rotate(-24deg) rotateX(64deg);box-shadow:0 0 0 17px #4c9dcc0c}
+.platform{position:absolute;bottom:42px;width:410px;height:120px;border-radius:50%;background:linear-gradient(145deg,#d8eafa,#9dbedb);transform:rotateX(66deg) rotateZ(-12deg);box-shadow:0 28px 35px #173e5b2b,inset 0 3px 7px #fff}
+.platform:after{content:"";position:absolute;inset:17px;border-radius:50%;border:1px solid #fff9;box-shadow:inset 0 5px 12px #49769a25}
+.book{position:absolute;width:210px;height:265px;top:65px;left:calc(50% - 105px);border-radius:17px 23px 23px 17px;background:linear-gradient(110deg,#092d54,#145b91 70%,#1e79ae);transform:rotateY(-22deg) rotateX(8deg) rotateZ(-7deg) translateZ(45px);box-shadow:18px 25px 28px #082b4d45,inset 5px 0 0 #ffffff19,inset -7px 0 0 #05234470}
+.book:before{content:"";position:absolute;left:15px;top:0;bottom:0;width:2px;background:#ffffff30}.book:after{content:"";position:absolute;left:35px;right:24px;bottom:27px;height:3px;background:#ffffff70;box-shadow:0 -11px 0 #ffffff45,0 -22px 0 #ffffff35}
+.booktitle{position:absolute;top:42px;left:28px;right:20px;color:#fff;text-align:center}.booktitle b{display:block;font:900 32px Manrope;letter-spacing:-2px}.booktitle strong{display:block;font-size:20px;margin-top:13px}.booktitle small{display:block;font-size:11px;color:#b9dff4;margin-top:7px;letter-spacing:2px}
+.cube{position:absolute;width:74px;height:74px;right:25px;top:80px;border-radius:17px;background:linear-gradient(145deg,#ffbd78,#ed792b);box-shadow:10px 15px 22px #8c4b2440,inset 4px 4px 9px #fff8,inset -6px -8px 12px #a7462c55;transform:rotateX(22deg) rotateY(-28deg) rotateZ(14deg) translateZ(75px)}
+.cube:after{content:"★";position:absolute;inset:0;display:grid;place-items:center;font-size:34px;color:#fff;text-shadow:0 3px 5px #a34d1c70}
+.floatcard{position:absolute;padding:13px 16px;border-radius:15px;background:linear-gradient(145deg,#fff,#edf6fd);border:1px solid #fff;box-shadow:0 16px 28px #153f612b,inset 0 1px 0 #fff;transform:translateZ(80px);font-size:12px;color:#567087}
+.floatcard b{display:block;color:#173b5b;font-size:14px}.floatcard.one{left:0;top:92px}.floatcard.two{right:0;bottom:93px}.floatcard .ico{font-size:19px;margin-right:7px}
+.section{padding:45px 0 78px}.sectionhead{text-align:center;margin-bottom:30px}.kicker{font-size:12px;letter-spacing:2px;color:#1776b5;font-weight:800}.section h2{font-size:32px;margin:7px 0;color:#142d49}.sectionhead p{color:#728398;margin:0;font-size:15px}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;perspective:1200px}
+.feature{min-height:174px;padding:22px 20px;border:1px solid #dce8f3;border-radius:20px;background:linear-gradient(145deg,#fff,#f1f7fd);box-shadow:0 13px 0 #e1eaf3,0 20px 28px #173e5b12,inset 0 1px 0 #fff;transform-style:preserve-3d;transition:transform .25s,box-shadow .25s;position:relative;overflow:hidden}
+.feature:after{content:"";position:absolute;width:100px;height:100px;right:-40px;bottom:-48px;border-radius:28px;background:linear-gradient(145deg,#d6efff,#f6d9bd);transform:rotate(35deg) translateZ(8px)}
+.feature:hover{transform:translateY(-8px) rotateX(5deg) rotateY(-4deg);box-shadow:0 18px 0 #d9e6f1,0 30px 38px #173e5b1e,inset 0 1px 0 #fff}
+.ficon{width:47px;height:47px;border-radius:14px;display:grid;place-items:center;font-size:23px;background:linear-gradient(145deg,#e1f3ff,#b9dcf2);box-shadow:0 5px 0 #a8cde6,0 9px 14px #1b5d8520;transform:translateZ(18px);margin-bottom:16px}
+.feature:nth-child(3n) .ficon{background:linear-gradient(145deg,#fff0df,#ffd6ad);box-shadow:0 5px 0 #efc18f,0 9px 14px #8c542020}
+.feature h3{font-size:17px;margin:0 0 4px;color:#173654;position:relative;z-index:1}.feature p{font-size:13px;color:#728398;margin:0;position:relative;z-index:1}
+.bottom{padding:0 0 70px}.cta-panel{position:relative;overflow:hidden;padding:38px 42px;border-radius:26px;background:linear-gradient(115deg,#0a203c,#124b78 70%,#1778a9);color:white;box-shadow:0 18px 0 #d7e4ef,0 28px 40px #0b315326,inset 0 1px 0 #ffffff25}
+.cta-panel:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff30;border-radius:50%;right:8%;top:-100px;box-shadow:0 0 0 25px #ffffff09,0 0 0 55px #ffffff07}
+.cta-panel h2{font-size:28px;margin:0 0 7px;position:relative;z-index:1}.cta-panel p{color:#c4dced;margin:0 0 18px;position:relative;z-index:1}.cta-panel .btn{position:relative;z-index:1}
+footer{padding:22px 0 28px;color:#8292a4;font-size:12px;border-top:1px solid #dce6f0}.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){.links{gap:14px}.hero{gap:20px}.features{grid-template-columns:repeat(2,1fr)}.visual{transform:scale(.88)}}
+@media(max-width:680px){header{height:68px}.wrap{width:min(100% - 30px,560px)}.links{display:none}.navcta{padding:10px 14px}.hero{padding:44px 0 20px;grid-template-columns:1fr;gap:0}.hero-copy{text-align:center}.lead{margin-left:auto;margin-right:auto}.actions,.trust{justify-content:center}.visual{height:340px;transform:scale(.78);transform-origin:top center;margin-bottom:-45px}.section{padding:35px 0 55px}.section h2{font-size:27px}.features{gap:12px}.feature{padding:17px 14px;min-height:160px}.cta-panel{padding:28px 22px}.cta-panel h2{font-size:23px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#"><span class="brandmark">M</span><span>MPSC Study Circle</span></a><nav class="links"><a href="#features">सुविधा</a><a href="#features">अभ्यासक्रम</a><a href="#features">सराव</a><a href="#features">Timeline</a><a href="#features">Flashcards</a><a href="#features">Quick Quiz</a><a href="#features">चालू घडामोडी</a></nav><a class="navcta" href="./index.html">लॉगिन / सुरू करा ↗</a></div></header>
+<main>
+<section class="wrap hero"><div class="hero-copy"><span class="eyebrow"><i class="dot"></i> MPSC GROUP B &amp; GROUP C PREPARATION</span><h1>तुमच्या मेहनतीला<br><em>यशाची दिशा.</em></h1><p class="lead">अभ्यासक्रम, दर्जेदार नोट्स, मागील वर्षांच्या प्रश्नपत्रिका आणि स्मार्ट सराव — MPSC परीक्षेच्या तयारीसाठी आवश्यक सर्व काही एकाच ठिकाणी.</p><div class="actions"><a class="btn primary" href="./index.html">वेब ओपन करा <span>↗</span></a><a class="btn secondary" href="#features">सुविधा पहा ↓</a></div><div class="trust"><div class="avatars"><span>📘</span><span>🎯</span><span>🏆</span></div><span>नियोजनबद्ध अभ्यास • नियमित सराव • सातत्यपूर्ण प्रगती</span></div></div>
+<div class="visual" aria-label="3D study books illustration"><div class="orbit"></div><div class="platform"></div><div class="book"><div class="booktitle"><b>MPSC</b><strong>STUDY CIRCLE</strong><small>LEARN • PRACTICE • ACHIEVE</small></div></div><div class="cube"></div><div class="floatcard one"><span class="ico">📚</span><b>Notes &amp; PYQ</b>अभ्यास साहित्य</div><div class="floatcard two"><span class="ico">🏆</span><b>Daily Progress</b>तुमची प्रगती</div></div></section>
+<section class="section wrap" id="features"><div class="sectionhead"><span class="kicker">YOUR PREPARATION HUB</span><h2>काय काय मिळेल?</h2><p>MPSC च्या तयारीसाठी आवश्यक मुख्य विभाग</p></div><div class="features">
+<a class="feature" href="./index.html"><div class="ficon">🏠</div><h3>होम डॅशबोर्ड</h3><p>अभ्यास एका नजरेत. तुमच्या तयारीचे केंद्र.</p></a>
+<a class="feature" href="./index.html"><div class="ficon">📚</div><h3>नोट्स</h3><p>विषयनिहाय PDF नोट्स आणि अभ्यास साहित्य.</p></a>
+<a class="feature" href="./index.html"><div class="ficon">📝</div><h3>PYQ</h3><p>मागील वर्षांचे प्रश्न आणि सराव.</p></a>
+<a class="feature" href="./index.html"><div class="ficon">📂</div><h3>अभ्यासक्रम</h3><p>Syllabus आणि Portion नियोजन.</p></a>
+<a class="feature" href="./index.html"><div class="ficon">✅</div><h3>सराव / क्विझ</h3><p>ऑनलाइन टेस्ट आणि स्वतःची तयारी तपासा.</p></a>
+<a class="feature" href="./index.html"><div class="ficon">👥</div><h3>स्टडी ग्रुप</h3><p>इतर विद्यार्थ्यांसोबत चर्चा आणि शिकणे.</p></a>
+<a class="feature" href="./index.html"><div class="ficon">🗓️</div><h3>अभ्यास नियोजन</h3><p>Timeline, वेळापत्रक आणि रोजचे लक्ष्य.</p></a>
+<a class="feature" href="./index.html"><div class="ficon">👤</div><h3>प्रोफाइल</h3><p>तुमची तयारी आणि प्रगती एका ठिकाणी.</p></a>
+</div></section>
+<section class="wrap bottom"><div class="cta-panel"><h2>आजच तयारीला सुरुवात करा.</h2><p>दररोज थोडी प्रगती — ध्येयाच्या दिशेने एक मोठे पाऊल.</p><a class="btn primary" href="./index.html">MPSC Study Circle उघडा ↗</a></div></section>
+</main>
+<footer><div class="wrap foot"><span>© 2026 MPSC Study Circle powered by Majhi_Mpsc</span><span>अभ्यास • सराव • यश</span></div></footer>
+<script>
+document.querySelectorAll('.feature').forEach(card=>{card.addEventListener('pointermove',e=>{if(matchMedia('(hover:hover) and (pointer:fine)').matches){const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='translateY(-7px) rotateX('+(-y*7)+'deg) rotateY('+(x*7)+'deg)'}});card.addEventListener('pointerleave',()=>card.style.transform='')});
+</script>
+</body></html>
