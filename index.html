@@ -95,6 +95,46 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 @media(max-width:767px){
   .top-tab-navigation{display:none!important}
 }
+
+/* MPSC Study Circle — 3D premium dashboard refresh */
+:root{--msc-navy:#102442;--msc-blue:#1676c5;--msc-orange:#f47721;--msc-line:#e4ebf4}
+body{background:radial-gradient(ellipse at 85% 0%,rgba(34,120,190,.09),transparent 32%),linear-gradient(180deg,#f4f8fd 0%,#eef3f9 100%)}
+.dark body{background:radial-gradient(ellipse at 85% 0%,rgba(34,120,190,.13),transparent 32%),#091321}
+header{background:rgba(255,255,255,.88)!important;border-bottom:1px solid rgba(148,163,184,.2)!important;box-shadow:0 5px 22px rgba(15,35,65,.06)}
+.dark header{background:rgba(8,18,33,.91)!important}
+header .max-w-7xl>div:first-child>div:first-child>div:first-child{transform:perspective(500px) rotateY(-10deg) rotateX(5deg);box-shadow:0 9px 18px rgba(10,30,58,.25),inset 0 1px 0 rgba(255,255,255,.35)}
+main.max-w-7xl{padding-top:25px!important;padding-bottom:42px!important}
+main.max-w-7xl>section:first-child{perspective:1200px}
+main.max-w-7xl>section:first-child>.card:first-child{min-height:250px;display:flex;align-items:center;background:radial-gradient(circle at 82% 22%,rgba(64,157,225,.36),transparent 24%),linear-gradient(130deg,#0c1c35 0%,#153b65 58%,#176ca5 100%)!important;border:1px solid rgba(255,255,255,.14);box-shadow:0 22px 38px rgba(12,38,70,.23),inset 0 1px 0 rgba(255,255,255,.16);transform:rotateX(1deg)}
+main.max-w-7xl>section:first-child>.card:first-child:after{content:"";position:absolute;width:210px;height:210px;right:8%;top:15%;border-radius:50%;border:1px solid rgba(255,255,255,.13);box-shadow:0 0 0 22px rgba(255,255,255,.035),0 0 0 48px rgba(255,255,255,.025);pointer-events:none}
+main.max-w-7xl>section:first-child>.card:first-child h1{font-size:clamp(1.65rem,3vw,2.4rem);letter-spacing:-.035em;text-shadow:0 3px 12px rgba(0,0,0,.22)}
+main.max-w-7xl>section:first-child>.card:nth-child(2){border:1px solid #e1e9f3;background:linear-gradient(145deg,#fff,#f4f8fd);box-shadow:0 15px 30px rgba(25,54,88,.11),inset 0 1px 0 #fff;transform:translateZ(12px)}
+.dark main.max-w-7xl>section:first-child>.card:nth-child(2){background:linear-gradient(145deg,#14243a,#101b2d);border-color:#2a3c54}
+.card{border:1px solid rgba(218,228,240,.95);box-shadow:0 8px 22px rgba(25,54,88,.055),0 2px 5px rgba(25,54,88,.035),inset 0 1px 0 rgba(255,255,255,.85);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.card:hover{transform:translateY(-3px);border-color:#c5d6e9;box-shadow:0 16px 30px rgba(25,54,88,.10),0 4px 9px rgba(25,54,88,.05),inset 0 1px 0 #fff}
+.dark .card{border-color:#263a54;box-shadow:0 8px 22px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.025)}
+.dark .card:hover{border-color:#3b5677;box-shadow:0 16px 30px rgba(0,0,0,.24)}
+#dashboard>.grid:first-child>.card{position:relative;overflow:hidden;min-height:112px;background:linear-gradient(145deg,#fff 0%,#f6f9fd 100%);box-shadow:0 10px 20px rgba(20,50,85,.07),inset 0 1px 0 #fff}
+#dashboard>.grid:first-child>.card:after{content:"";position:absolute;width:75px;height:75px;right:-27px;bottom:-32px;border-radius:50%;background:linear-gradient(145deg,rgba(22,118,197,.12),rgba(244,119,33,.08))}
+#dashboard>.grid:first-child>.card:nth-child(3){background:linear-gradient(145deg,#fff8f1,#fff)}
+#dashboard>.grid:first-child>.card:nth-child(4){background:linear-gradient(145deg,#f0fbf6,#fff)}
+#dashboard>.grid:nth-child(2)>.card{box-shadow:0 12px 25px rgba(20,50,85,.065),inset 0 1px 0 #fff}
+.top-tab-navigation{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.top-tab-navigation:before{content:"MPSC STUDY MENU";display:block;padding:7px 11px 10px;color:#91a8c5;font-size:10px;font-weight:800;letter-spacing:.16em}
+.top-tab-navigation .navbtn{min-height:48px;font-size:13px;letter-spacing:.005em}
+.top-tab-navigation .navbtn.active{box-shadow:inset 3px 0 #fb923c,0 7px 16px rgba(0,0,0,.12)}
+button:not(.navbtn){transition:transform .18s ease,box-shadow .18s ease}
+button:not(.navbtn):active{transform:translateY(1px) scale(.985)}
+@media(min-width:768px){main.max-w-7xl{padding-left:22px!important;padding-right:22px!important}.top-tab-navigation{top:104px!important}}
+@media(max-width:767px){
+ main.max-w-7xl{padding:14px 13px 30px!important}
+ main.max-w-7xl>section:first-child>.card:first-child{min-height:225px}
+ main.max-w-7xl>section:first-child>.card:first-child:after{right:-8%;top:24%}
+ #dashboard>.grid:first-child>.card{min-height:105px;padding:13px}
+ #dashboard>.grid:first-child>.card .text-2xl{font-size:1.35rem}
+}
+@media(prefers-reduced-motion:reduce){.card,button{transition:none!important}.card:hover{transform:none}}
+
 </style>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9V28G967SB"></script>
