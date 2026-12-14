@@ -3,9 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>माझी MPSC (Majhi MPSC) — Prep Hub</title>
+  <title>MPSC Study Circle – Powered by Majhi_MPSC</title>
+<meta name="description" content="MPSC Group B आणि Group C साठी मराठी अभ्यासक्रम, सराव चाचणी, OMR, अभ्यास टाइमर, PDF Notes आणि विद्यार्थी समुदाय.">
+<link rel="canonical" href="https://mpscstudycircle.in/">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0f172a">
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -26,11 +32,51 @@
       to { opacity: 1; transform: translateY(0); }
     }
   </style>
+<style>
+.card{background:#fff;border:1px solid #e8edf4;border-radius:18px;box-shadow:0 4px 18px rgba(15,23,42,.035)}.dark .card{background:#111c2e;border-color:#263449;box-shadow:none}
+.chat-hero{background:radial-gradient(circle at 90% 10%,rgba(249,115,22,.38),transparent 35%),linear-gradient(125deg,#0f172a,#172554 58%,#1e293b)}
+.chat-mode{display:flex;align-items:center;gap:12px;text-align:left;padding:12px;border:1px solid rgba(255,255,255,.16);border-radius:15px;background:rgba(255,255,255,.07);color:#e2e8f0}.chat-mode b{display:block;font-size:13px}.chat-mode small{display:block;color:#cbd5e1;font-size:10px;margin-top:2px}.chat-mode.active{background:#f97316;border-color:#fb923c;color:white}
+.chat-messages{height:390px;overflow-y:auto;scroll-behavior:smooth}.chat-bubble{max-width:min(86%,520px);padding:10px 13px;border-radius:18px;box-shadow:0 2px 8px rgba(15,23,42,.045);overflow-wrap:anywhere}.chat-bubble.mine{background:linear-gradient(135deg,#f97316,#ea580c);color:white;border-bottom-right-radius:5px}.chat-bubble.theirs{background:white;color:#1e293b;border:1px solid #e8edf4;border-bottom-left-radius:5px}.dark .chat-bubble.theirs{background:#1e293b;color:#e2e8f0;border-color:#334155}
+.chat-meta{display:flex;align-items:center;gap:10px;font-size:10px;margin-bottom:4px;opacity:.72}.chat-reply{font-size:10px;font-weight:700;opacity:.75;margin-top:7px;padding-top:5px;border-top:1px solid currentColor;text-align:right}.chat-input{resize:vertical;max-height:110px;min-height:44px;padding:12px 14px;border:1px solid #e2e8f0;border-radius:14px;background:#f8fafc;color:#0f172a;font-size:14px}.dark .chat-input{background:#0f172a;color:#e2e8f0;border-color:#334155}.chat-send{width:46px;height:44px;flex:none;border-radius:14px;background:#f97316;color:white;font-size:21px;font-weight:800}.emoji-row{display:flex;gap:7px;overflow-x:auto}.emoji-row button{font-size:18px;padding:5px 8px;border-radius:9px;background:#f1f5f9}.chat-user{width:100%;text-align:left;padding:11px;border:1px solid #e8edf4;border-radius:13px}.chat-user:hover,.chat-user.selected{border-color:#fb923c;background:#fff7ed}
+@media(max-width:640px){.chat-messages{height:55vh;min-height:300px;max-height:520px}.chat-bubble{max-width:92%}}
+</style>
 </head>
 <body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
 
   <!-- Toast Container -->
-  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <div id="authLayer" class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/95 p-4">
+ <div class="w-full max-w-md rounded-3xl bg-white p-6 sm:p-8 shadow-2xl">
+  <div class="flex items-center gap-3 mb-6">
+   <div class="w-12 h-12 rounded-2xl bg-slate-900 border border-amber-400/50 flex items-center justify-center shadow-md"><svg viewBox="0 0 64 64" class="w-10 h-10" fill="none" aria-hidden="true"><path d="M8 28c-8-3 16-2 24 5v21c-8-7-16-8-24-5V28Zm48 0c-8-3-16-2-24 5v21c8-7 16-8 24-5V28Z" fill="#1686d9" stroke="#f8fafc" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 7c-8 10-9 17 0 23 9-6 8-13 0-23Z" fill="#f97316" stroke="#fbbf24" stroke-width="2"/><path d="M32 18v15" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/></svg></div>
+   <div><div class="font-extrabold text-xl text-slate-900">MPSC Study Circle</div><div class="text-xs text-slate-500">Powered by Majhi_MPSC</div></div>
+  </div>
+  <h1 class="text-2xl font-extrabold text-slate-900">विद्यार्थी लॉगिन</h1>
+  <p class="text-sm text-slate-500 mt-1 mb-5">अभ्यास, चर्चा आणि विद्यार्थी समुदायात सहभागी व्हा.</p>
+  <button id="googleLoginBtn" class="w-full rounded-xl border border-slate-300 px-4 py-3 font-bold text-slate-800 hover:bg-slate-50 flex justify-center gap-3 items-center"><span class="text-lg font-black">G</span> Google ने Login करा</button>
+  <div class="flex items-center gap-3 my-5"><div class="h-px bg-slate-200 flex-1"></div><span class="text-xs text-slate-400">किंवा Email वापरा</span><div class="h-px bg-slate-200 flex-1"></div></div>
+  <div id="loginPanel">
+   <form id="emailLoginForm" class="space-y-3">
+    <input id="authEmail" type="email" required autocomplete="email" placeholder="Email address" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-900">
+    <input id="authPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="Password" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-900">
+    <button class="w-full rounded-xl bg-orange-600 text-white py-3 font-bold hover:bg-orange-700">Login</button>
+   </form>
+   <p class="text-sm text-center text-slate-600 mt-4">नवीन विद्यार्थी? <button id="showRegisterBtn" class="text-orange-700 font-bold">Account तयार करा</button></p>
+  </div>
+  <div id="registerPanel" class="hidden">
+   <form id="emailRegisterForm" class="space-y-3">
+    <input id="registerName" type="text" required maxlength="40" autocomplete="name" placeholder="तुमचे पूर्ण नाव" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-900">
+    <input id="registerEmail" type="email" required autocomplete="email" placeholder="Email address" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-900">
+    <input id="registerPassword" type="password" required minlength="6" autocomplete="new-password" placeholder="Password (किमान 6 अक्षरे)" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-900">
+    <button class="w-full rounded-xl bg-orange-600 text-white py-3 font-bold hover:bg-orange-700">Register</button>
+   </form>
+   <p class="text-sm text-center text-slate-600 mt-4">आधीपासून Account आहे? <button id="showLoginBtn" class="text-orange-700 font-bold">Login करा</button></p>
+  </div>
+  <p id="authError" class="hidden mt-4 rounded-xl bg-red-50 text-red-700 p-3 text-xs break-words"></p>
+  <button id="guestContinueBtn" type="button" class="w-full mt-4 rounded-xl bg-slate-100 text-slate-700 py-3 font-bold hover:bg-slate-200">आत्ता नको — Guest म्हणून पुढे जा</button><p class="text-[11px] text-slate-400 text-center mt-3">अभ्यासासाठी Login आवश्यक नाही. Chat साठी Login करा.</p>
+ </div>
+</div>
+<div id="appShell">
+<div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- Modal Container -->
   <div id="modal-backdrop" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
@@ -66,7 +112,8 @@
           <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
           <span id="insta-handle-label">Instagram</span>
         </a>
-        <button id="insta-edit-btn" type="button" class="p-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 text-xs" title="Set Instagram Handle">
+  <button id="loginOpenBtn" type="button" onclick="openLogin()" class="px-3 py-1.5 rounded-xl bg-orange-600 text-white text-xs font-bold">Login</button><button id="logoutBtn" type="button" class="hidden px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-bold">Logout</button>
+      <button id="insta-edit-btn" type="button" class="p-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 text-xs" title="Set Instagram Handle">
           <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
         </button>
 
@@ -627,6 +674,23 @@
           </button>
         </form>
       </div>
+<div id="legacy-community-chat" class="space-y-4 mt-6">
+  <div class="chat-hero rounded-3xl p-5 sm:p-6 text-white">
+   <div class="flex flex-wrap items-center justify-between gap-3"><div><div class="text-xs font-bold tracking-[.22em] text-orange-200">MPSC STUDY CIRCLE</div><h2 class="text-2xl sm:text-3xl font-extrabold mt-2">विद्यार्थी संवाद केंद्र</h2><p class="text-sm text-slate-300 mt-1">एकत्र शिका • शंका विचारा • यश मिळवा</p></div><div id="chatStatus" class="text-xs px-3 py-2 rounded-full bg-white/10 border border-white/15 text-emerald-200">● जोडत आहे...</div></div>
+   <div class="mt-5 grid grid-cols-2 gap-2"><button id="publicChatTab" class="chat-mode active"><span>🌐</span><span><b>Public Chat</b><small>सर्व विद्यार्थ्यांसोबत</small></span></button><button id="privateChatTab" class="chat-mode"><span>✉️</span><span><b>Private Chat</b><small>वैयक्तिक संवाद</small></span></button></div><div id="chatIdentity" class="text-xs text-slate-300 mt-3"></div>
+  </div>
+  <div id="publicChatPanel" class="chat-window card overflow-hidden">
+   <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-700 flex flex-wrap items-center gap-3"><div><h3 class="font-extrabold">🌐 Open Discussion</h3><p class="text-xs text-slate-500">सर्वांसाठी खुली अभ्यास चर्चा</p></div><span class="ml-auto text-xs font-bold text-emerald-600">● LIVE</span></div>
+   <div class="p-3 border-b border-slate-100 dark:border-slate-800"><input id="publicChatSearch" placeholder="🔎 संदेश शोधा..." class="w-full p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-sm"></div>
+   <div id="publicMessages" class="chat-messages space-y-3 p-3 sm:p-4 bg-slate-50/80 dark:bg-slate-950/40"><p class="text-sm text-slate-500 text-center py-8">संदेश लोड होत आहेत...</p></div>
+   <div id="guestChatNotice" class="m-3 rounded-xl bg-orange-50 dark:bg-orange-950/30 p-3 text-sm text-orange-800 dark:text-orange-200">संदेश पाठवण्यासाठी <button type="button" onclick="openLogin()" class="font-extrabold underline">Login करा</button>.</div>
+   <form id="publicMessageForm" class="hidden p-3 border-t border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900"><div class="emoji-row mb-2"><button type="button" data-emoji="🙂">🙂</button><button type="button" data-emoji="👏">👏</button><button type="button" data-emoji="🔥">🔥</button><button type="button" data-emoji="👍">👍</button><button type="button" data-emoji="❤️">❤️</button><button type="button" data-emoji="🙏">🙏</button><button type="button" data-emoji="🎯">🎯</button></div><div class="flex gap-2 items-end"><textarea id="publicMessageInput" maxlength="1500" rows="1" autocomplete="off" placeholder="अभ्यासाविषयी संदेश लिहा..." class="chat-input min-w-0 flex-1"></textarea><label class="cursor-pointer rounded-xl border px-3 py-2 text-xs font-bold">📎<input id="publicChatFile" type="file" accept="image/*,application/pdf" class="hidden"></label><button class="chat-send" aria-label="संदेश पाठवा">➤</button></div><div id="publicFileName" class="text-[10px] text-slate-500 mt-1"></div><div class="text-[10px] text-slate-400 mt-1 text-right">कमाल 1500 अक्षरे • फोटो/PDF 10 MB</div></form>
+  </div>
+  <div id="privateChatPanel" class="hidden grid md:grid-cols-[.78fr_1.22fr] gap-4">
+   <div class="card p-4"><div class="flex items-center justify-between mb-3"><div><h3 class="font-extrabold">विद्यार्थी</h3><p class="text-xs text-slate-500">संवाद सुरू करण्यासाठी निवडा</p></div><span class="text-xs text-emerald-600">● Members</span></div><input id="userSearch" placeholder="🔎 विद्यार्थी शोधा..." class="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-transparent text-sm mb-3"><div id="chatUsers" class="space-y-2 max-h-[520px] overflow-y-auto"><p class="text-xs text-slate-500">विद्यार्थी लोड होत आहेत...</p></div></div>
+   <div class="card overflow-hidden flex flex-col min-h-[470px]"><div class="p-4 border-b border-slate-200 dark:border-slate-700"><div class="font-extrabold" id="privateChatTitle">💬 Private Chat निवडा</div><div class="text-xs text-slate-500 mt-1">तुमचा संवाद वैयक्तिक आहे</div></div><div id="privateMessages" class="chat-messages flex-1 space-y-3 p-3 sm:p-4 bg-slate-50/80 dark:bg-slate-950/40"><p class="text-sm text-slate-500 text-center py-8">डावीकडून विद्यार्थी निवडा.</p></div><form id="privateMessageForm" class="p-3 border-t border-slate-200 dark:border-slate-700 flex gap-2 items-end"><textarea id="privateMessageInput" maxlength="1500" rows="1" autocomplete="off" disabled placeholder="खाजगी संदेश लिहा..." class="chat-input min-w-0 flex-1"></textarea><label class="cursor-pointer rounded-xl border px-3 py-2 text-xs font-bold">📎<input id="privateChatFile" type="file" accept="image/*,application/pdf" class="hidden"></label><button id="privateSendBtn" disabled class="chat-send disabled:opacity-40">➤</button><div id="privateFileName" class="text-[10px] text-slate-500"></div></form></div>
+  </div><div class="text-[11px] text-slate-500 text-center">सभ्य भाषा वापरा. वैयक्तिक माहिती किंवा पासवर्ड कधीही शेअर करू नका.</div>
+ </div>
     </section>
 
     <!-- TAB 8: 100-QUESTION OMR SHEET -->
@@ -753,7 +817,64 @@
       </div>
     </section>
 
-  </main>
+  <div id="view-resources" class="tab-view hidden space-y-5"><section id="resources" class="space-y-5">
+  <div class="card p-5">
+   <div class="flex flex-wrap items-start justify-between gap-3">
+    <div><h2 class="text-xl font-extrabold">Notes आणि PYQ PDF Library</h2><p class="text-sm text-slate-500 mt-1">विषयानुसार PDF Notes पाहा, शोधा आणि डाउनलोड करा.</p></div>
+    <span class="rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 px-3 py-2 text-xs font-bold">विद्यार्थ्यांसाठी PDF Upload</span>
+   </div>
+   <div id="resourceLoginNotice" class="mt-4 rounded-xl bg-blue-50 dark:bg-blue-950/30 p-4 text-sm text-blue-800 dark:text-blue-200">
+    PDF Library मध्ये योगदान देण्यासाठी Login करा. Login केलेले सर्व विद्यार्थी PDF Notes आणि PYQ अपलोड करू शकतात.
+    <button type="button" onclick="openLogin()" class="ml-2 font-extrabold underline">Login करा</button>
+   </div>
+   <div id="resourceAdminTools" class="hidden mt-4 border-t border-slate-200 dark:border-slate-700 pt-4">
+    <form id="resourceUploadForm" class="space-y-3">
+     <div class="grid sm:grid-cols-3 gap-3">
+      <label class="text-xs font-bold text-slate-600 dark:text-slate-300">विषय
+       <select id="resourceSubject" class="mt-1 w-full p-3 rounded-xl border bg-transparent text-sm"><option>History</option><option>Geography</option><option>Polity</option><option>Economy</option><option>Science</option><option>Maths &amp; Reasoning</option><option>Current Affairs</option><option>PYQ</option><option>Other</option></select>
+      </label>
+      <label class="text-xs font-bold text-slate-600 dark:text-slate-300">परीक्षा
+       <select id="resourceExam" class="mt-1 w-full p-3 rounded-xl border bg-transparent text-sm"><option>MPSC Group B</option><option>MPSC Group C</option><option>MPSC Combined</option><option>Police Bharti</option><option>Other</option></select>
+      </label>
+      <label class="text-xs font-bold text-slate-600 dark:text-slate-300">वर्ष
+       <select id="resourceYear" class="mt-1 w-full p-3 rounded-xl border bg-transparent text-sm"><option value="">वर्ष निवडा / लागू नाही</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option></select>
+      </label>
+     </div>
+     <label for="resourceFiles" class="block rounded-2xl border-2 border-dashed border-orange-300 dark:border-orange-800 bg-orange-50/60 dark:bg-orange-950/20 p-5 text-center cursor-pointer hover:bg-orange-50 dark:hover:bg-orange-950/40">
+      <span class="block text-2xl mb-2">📚</span><span class="block font-extrabold text-sm">PDF फाइल्स किंवा ZIP फाईल निवडा</span>
+      <span class="block text-xs text-slate-500 mt-1">एकावेळी अनेक PDF निवडा किंवा अनेक PDF असलेली ZIP अपलोड करा.</span>
+      <span class="inline-block mt-3 rounded-lg bg-orange-600 text-white px-4 py-2 text-xs font-bold">फाइल निवडा</span>
+      <input id="resourceFiles" required type="file" multiple accept=".pdf,application/pdf,.zip,application/zip" class="sr-only">
+     </label>
+     <div id="resourceFileSelection" class="text-xs text-slate-500">अद्याप फाइल निवडलेली नाही.</div>
+     <div class="flex flex-wrap gap-2 items-center">
+      <button id="resourceUploadButton" type="submit" class="flex-1 min-w-[180px] bg-orange-600 text-white rounded-xl p-3 font-bold">सर्व PDF अपलोड करा</button>
+      <button id="resourceClearButton" type="button" class="px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-bold">निवड रद्द करा</button>
+     </div>
+     <div id="resourceUploadStatus" class="text-xs text-slate-500" aria-live="polite"></div>
+     <div id="resourceUploadQueue" class="space-y-2"></div>
+     <p class="text-[11px] text-slate-400">फक्त स्वतःचे किंवा वितरणाची परवानगी असलेले साहित्य अपलोड करा.</p>
+    </form>
+   </div>
+  </div>
+  <div class="card p-4 grid sm:grid-cols-[1fr_220px] gap-2">
+   <input id="resourceSearch" placeholder="PDF / विषय / परीक्षा / वर्ष शोधा..." class="p-3 rounded-xl border bg-transparent">
+   <select id="resourceFilter" class="p-3 rounded-xl border bg-transparent"><option>All</option><option>History</option><option>Geography</option><option>Polity</option><option>Economy</option><option>Science</option><option>Maths &amp; Reasoning</option><option>Current Affairs</option><option>PYQ</option><option>Other</option></select>
+  </div>
+  <div id="resourceList" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">लोड होत आहे...</div>
+ </section></div>
+<div id="view-performance" class="tab-view hidden space-y-5"><section id="performance" class="space-y-5"><div class="card p-5"><div class="flex justify-between gap-3 items-center"><div><h2 class="text-xl font-extrabold">Student Performance</h2><p class="text-sm text-slate-500">अभ्यास वेळ, पूर्ण Topics आणि सातत्य.</p></div><button id="syncProgressBtn" class="px-4 py-2 rounded-xl bg-orange-600 text-white text-sm">Sync</button></div><div id="myPerformance" class="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-4"></div></div><div class="card p-5"><h3 class="font-bold mb-2">🏆 Study Leaderboard</h3><div id="leaderboard" class="space-y-2 text-sm">लोड होत आहे...</div></div></section></div>
+<div id="view-tests" class="tab-view hidden space-y-5"><section id="tests" class="space-y-5"><div class="card p-5"><h2 class="text-xl font-extrabold">MPSC Mock Test</h2><p class="text-sm text-slate-500">10 नमुना प्रश्न • 10 मिनिटे • योग्य +2, चुकीचे −0.5 गुण.</p><div id="mockTimer" class="text-sm font-bold text-orange-600 mt-2">वेळ: 10:00</div><div id="testStartPanel" class="mt-4"><button id="startMockTest" class="bg-orange-600 text-white rounded-xl px-5 py-3 font-bold">चाचणी सुरू करा</button></div><form id="mockTestForm" class="hidden mt-4 space-y-4"><div id="mockQuestions"></div><button class="w-full bg-orange-600 text-white rounded-xl p-3 font-bold">Submit Test</button></form><div id="mockResult" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/30"></div></div><div class="card p-5"><h3 class="font-bold mb-2">मागील निकाल</h3><div id="testHistory" class="text-sm text-slate-500">Login केल्यावर निकाल सेव्ह होतील.</div></div></section></div>
+<div id="view-notifications" class="tab-view hidden space-y-5"><section id="notifications" class="space-y-5"><div class="card p-5"><h2 class="text-xl font-extrabold">महत्त्वाच्या सूचना</h2><div id="announcementList" class="space-y-3 mt-4">सूचना लोड होत आहेत...</div></div></section></div>
+<div id="view-admin" class="tab-view hidden space-y-5"><section id="admin" class="space-y-5">
+  <div class="card p-5"><div class="flex flex-wrap items-center justify-between gap-3"><div><h2 class="text-xl font-extrabold">Admin Dashboard</h2><p class="text-sm text-slate-500">Website analytics आणि विद्यार्थी समुदायाचा आढावा</p></div><button id="adminRefreshBtn" class="rounded-xl bg-orange-600 text-white px-4 py-2 text-sm font-bold">Refresh</button></div><p id="adminStatus" class="text-sm text-slate-500 mt-3">डेटा लोड होत आहे…</p></div>
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-3"><div class="card p-4"><div class="text-xs text-slate-500">Website Page Views</div><div id="admViews" class="text-2xl font-extrabold mt-2">—</div></div><div class="card p-4"><div class="text-xs text-slate-500">Registered Students</div><div id="admUsers" class="text-2xl font-extrabold mt-2">—</div></div><div class="card p-4"><div class="text-xs text-slate-500">Chat Messages</div><div id="admChats" class="text-2xl font-extrabold mt-2">—</div></div><div class="card p-4"><div class="text-xs text-slate-500">Online Now (2 min)</div><div id="admActive" class="text-2xl font-extrabold mt-2">—</div></div><div class="card p-4"><div class="text-xs text-slate-500">आजचा एकूण वापर वेळ</div><div id="admTodayTime" class="text-2xl font-extrabold mt-2">—</div></div><div class="card p-4"><div class="text-xs text-slate-500">या महिन्याचा वापर वेळ</div><div id="admMonthTime" class="text-2xl font-extrabold mt-2">—</div></div></div>
+  <div class="grid lg:grid-cols-2 gap-5"><div class="card p-5"><h3 class="font-bold mb-3">Popular Pages</h3><div id="admPages" class="space-y-2 text-sm text-slate-500">—</div></div><div class="card p-5"><h3 class="font-bold mb-3">Recent Login History</h3><div id="admLogins" class="space-y-2 text-sm text-slate-500">—</div></div></div>
+  <div class="card p-5"><div class="flex items-center justify-between gap-2 mb-3"><h3 class="font-bold">विद्यार्थी Activity आणि Online स्थिती</h3><span class="text-xs text-slate-500">वेळ फक्त active tab उघडा असताना मोजली जाते</span></div><div id="admStudentList" class="space-y-2 text-sm text-slate-500">—</div></div>
+
+   <div class="grid lg:grid-cols-2 gap-5"><div class="card p-5"><h3 class="font-bold mb-3">सूचना प्रकाशित करा</h3><form id="announcementForm" class="space-y-2"><input id="announcementTitle" required maxlength="100" placeholder="सूचनेचे शीर्षक" class="w-full p-3 rounded-xl border bg-transparent"><textarea id="announcementBody" required maxlength="1200" rows="3" placeholder="सूचना लिहा" class="w-full p-3 rounded-xl border bg-transparent"></textarea><button class="bg-orange-600 text-white rounded-xl px-4 py-2">Publish</button></form><p id="announcementAdminStatus" class="text-xs mt-2"></p></div><div class="card p-5"><h3 class="font-bold mb-2">विद्यार्थी व्यवस्थापन</h3><div id="adminManageStudents" class="space-y-2 max-h-72 overflow-y-auto text-sm">लोड होत आहे...</div></div></div><div class="card p-5"><h3 class="font-bold mb-3">Public Chat Moderation</h3><div id="adminModeration" class="space-y-2 max-h-96 overflow-y-auto text-sm">लोड होत आहे...</div></div>
+ </section></div>
+</main>
 
   <script>
     // =========================================================
@@ -1339,12 +1460,13 @@
     // FIREBASE REAL-TIME CONFIG (Paste your Firebase config here)
     // =========================================================
     const FIREBASE_CONFIG = {
-      apiKey: "",
-      authDomain: "",
-      projectId: "",
-      storageBucket: "",
-      messagingSenderId: "",
-      appId: ""
+      apiKey: "AIzaSyAjuHs17AWgGB523rHiZhrwBg3ZH0pY0r0",
+      authDomain: "mpsc-study-circle.firebaseapp.com",
+      databaseURL: "https://mpsc-study-circle-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "mpsc-study-circle",
+      storageBucket: "mpsc-study-circle.firebasestorage.app",
+      messagingSenderId: "790349973942",
+      appId: "1:790349973942:web:d9fba09fbba2ef5eac9917"
     };
 
     let fbDb = null;
@@ -2766,5 +2888,108 @@
       if (window.lucide) lucide.createIcons();
     });
   </script>
+</div>
+<script>window.openLogin=function(){document.getElementById('authLayer')?.classList.remove('hidden')};if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(console.warn));</script>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import { getFirestore, collection, doc, setDoc, addDoc, deleteDoc, query, orderBy, limit, onSnapshot, serverTimestamp, where } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.86.0';
+const firebaseConfig={apiKey:'AIzaSyAjuHs17AWgGB523rHiZhrwBgZ3H0pY0r0',authDomain:'mpsc-study-circle.firebaseapp.com',databaseURL:'https://mpsc-study-circle-default-rtdb.asia-southeast1.firebasedatabase.app',projectId:'mpsc-study-circle',storageBucket:'mpsc-study-circle.firebasestorage.app',messagingSenderId:'790349973942',appId:'1:790349973942:web:d9fba09fbba2ef5eac9917'};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);const supabase=createClient('https://vekfhinkqmdxiqbekhhs.supabase.co','sb_publishable_HSW-I_5nkI7QBJm8S8bvPQ_NyUpfvFZ',{accessToken:async()=>auth.currentUser?await auth.currentUser.getIdToken():null});
+let me=null,myName='विद्यार्थी',activeUser=null,stopPublic=null,stopPrivate=null,stopUsers=null,knownUsers=[];
+const el=id=>document.getElementById(id); const safe=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function timeLabel(ts){try{return ts?.toDate?ts.toDate().toLocaleTimeString('mr-IN',{hour:'2-digit',minute:'2-digit'}):'आत्ताच'}catch{return ''}}
+let publicChatDocs=[];
+function messageCard(m,id,isPrivate=false){const mine=m.uid===me?.uid,canDelete=mine||(me?.email||'').toLowerCase()==='pramodraj9734@gmail.com',attachment=m.fileUrl?`<a class="block mt-2 underline text-xs font-bold" href="${safe(m.fileUrl)}" target="_blank" rel="noopener noreferrer">📎 ${safe(m.fileName||'Attachment')} • Open</a>`:'';return `<div class="flex ${mine?'justify-end':''}"><div class="chat-bubble ${mine?'mine':'theirs'}"><div class="chat-meta"><b>${safe(m.name||'विद्यार्थी')}</b><span>${timeLabel(m.createdAt)}</span></div><div class="text-sm whitespace-pre-wrap break-words">${safe(m.text||'')}</div>${attachment}<div class="flex items-center justify-between gap-3"><button type="button" class="chat-reply" data-reply-name="${safe(m.name||'विद्यार्थी')}" data-reply-text="${safe((m.text||'').slice(0,180))}">↩ Reply</button>${canDelete?`<button type="button" class="chat-reply text-red-200" data-delete-message="${safe(id)}" data-private="${isPrivate?'1':'0'}">🗑 Delete</button>`:''}</div></div></div>`}
+function drawMessages(target,docs){const box=el(target);const search=target==='publicMessages'?(el('publicChatSearch')?.value||'').trim().toLowerCase():'';const visible=search?docs.filter(d=>String(d.data().text||'').toLowerCase().includes(search)||String(d.data().name||'').toLowerCase().includes(search)):docs;box.innerHTML=visible.length?visible.map(d=>messageCard(d.data(),d.id,target==='privateMessages')).join(''):'<p class="text-sm text-slate-500 text-center py-8">'+(search?'जुळणारे संदेश सापडले नाहीत.':'अजून संदेश नाहीत. पहिला संदेश पाठवा!')+'</p>';box.scrollTop=box.scrollHeight}
+function subscribePublic(){if(stopPublic)stopPublic();const q=query(collection(db,'publicMessages'),orderBy('createdAt','desc'),limit(100));stopPublic=onSnapshot(q,s=>{publicChatDocs=[...s.docs].reverse();drawMessages('publicMessages',publicChatDocs)},e=>{el('publicMessages').innerHTML='<p class="text-sm text-red-500">संदेश लोड झाले नाहीत. Firestore Rules तपासा.</p>';console.error(e)});}
+function roomId(a,b){return [a,b].sort().join('_')}
+function subscribePrivate(){if(stopPrivate)stopPrivate();if(!activeUser)return;const rid=roomId(me.uid,activeUser.uid);const q=query(collection(db,'privateRooms',rid,'messages'),orderBy('createdAt','desc'),limit(100));stopPrivate=onSnapshot(q,s=>drawMessages('privateMessages',[...s.docs].reverse()),e=>{el('privateMessages').innerHTML='<p class="text-sm text-red-500">खाजगी संदेश लोड झाले नाहीत. Rules तपासा.</p>';console.error(e)});}
+function drawUsers(){const term=(el('userSearch').value||'').toLowerCase();const list=knownUsers.filter(u=>u.uid!==me.uid&&(u.name||'').toLowerCase().includes(term));el('chatUsers').innerHTML=list.length?list.map(u=>{const seen=u.lastSeen?.toDate?Date.now()-u.lastSeen.toDate().getTime():Infinity,active=seen<120000;return `<button data-uid="${safe(u.uid)}" class="chat-user ${activeUser?.uid===u.uid?'selected':''}"><div class="font-bold text-sm">${safe(u.name||'विद्यार्थी')}</div><div class="text-[10px] ${active?'text-emerald-600':'text-slate-500'} mt-1">${active?'● अलीकडे Active':'○ Offline / काही वेळापूर्वी'}</div></button>`}).join(''):'<p class="text-xs text-slate-500 p-3">इतर विद्यार्थी अजून उपलब्ध नाहीत.</p>';el('chatUsers').querySelectorAll('button').forEach(b=>b.onclick=()=>{activeUser=knownUsers.find(u=>u.uid===b.dataset.uid);el('privateChatTitle').textContent='💬 '+(activeUser.name||'Private Chat');el('privateMessageInput').disabled=false;el('privateSendBtn').disabled=false;drawUsers();subscribePrivate()})}
+function setChatMode(mode){const pub=mode==='public';el('publicChatPanel').classList.toggle('hidden',!pub);el('privateChatPanel').classList.toggle('hidden',pub);el('publicChatTab').className='px-4 py-2 rounded-xl text-sm font-bold '+(pub?'bg-orange-600 text-white':'border border-slate-200 dark:border-slate-700');el('privateChatTab').className='px-4 py-2 rounded-xl text-sm font-bold '+(!pub?'bg-orange-600 text-white':'border border-slate-200 dark:border-slate-700')}
+el('publicChatSearch').oninput=()=>drawMessages('publicMessages',publicChatDocs);
+document.querySelectorAll('[data-emoji]').forEach(btn=>btn.onclick=()=>{const input=el('publicMessageInput');input.value+=btn.dataset.emoji;input.focus()});
+['publicMessages','privateMessages'].forEach(id=>el(id).addEventListener('click',async e=>{const del=e.target.closest('[data-delete-message]');if(del){if(!confirm('हा संदेश कायमचा delete करायचा?'))return;try{const mid=del.dataset.deleteMessage;if(del.dataset.private==='1'){if(!activeUser)return;await deleteDoc(doc(db,'privateRooms',roomId(me.uid,activeUser.uid),'messages',mid))}else{await deleteDoc(doc(db,'publicMessages',mid))}}catch(err){alert('Delete अयशस्वी: '+(err.code||err.message));console.error(err)}return;}const b=e.target.closest('[data-reply-text]');if(!b)return;const input=el(id==='publicMessages'?'publicMessageInput':'privateMessageInput');input.value='↪ '+b.dataset.replyName+': '+b.dataset.replyText+'\n'+input.value;input.focus()}));
+[el('publicMessageInput'),el('privateMessageInput')].forEach(input=>input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();input.closest('form').requestSubmit()}}));
+el('publicChatTab').onclick=()=>setChatMode('public');el('privateChatTab').onclick=()=>{if(!me){openLogin();return}setChatMode('private')};el('userSearch').oninput=drawUsers;
+async function chatAttachment(input){const file=input.files?.[0];if(!file)return {};if(file.size>10*1024*1024)throw new Error('फाइल 10 MB पेक्षा मोठी आहे.');if(!(file.type.startsWith('image/')||file.type==='application/pdf'))throw new Error('फक्त फोटो किंवा PDF पाठवता येईल.');if(!auth.currentUser)throw new Error('कृपया पुन्हा Login करा.');const clean=file.name.replace(/[^a-zA-Z0-9._-]/g,'_'),path=me.uid+'/'+Date.now()+'_'+clean;const {error}=await supabase.storage.from('mpsc-uploads').upload(path,file,{contentType:file.type,upsert:false});if(error)throw error;const {data:signed,error:signError}=await supabase.storage.from('mpsc-uploads').createSignedUrl(path,60*60*24*7);if(signError)throw signError;return {fileUrl:signed.signedUrl,filePath:path,storageProvider:'supabase',fileName:file.name,fileType:file.type,fileSize:file.size};}
+el('publicChatFile').onchange=e=>el('publicFileName').textContent=e.target.files[0]?.name||'';el('privateChatFile').onchange=e=>el('privateFileName').textContent=e.target.files[0]?.name||'';
+el('publicMessageForm').onsubmit=async e=>{e.preventDefault();const input=el('publicMessageInput'),file=el('publicChatFile'),text=input.value.trim();if((!text&&!file.files.length)||!me)return;const btn=e.target.querySelector('.chat-send');btn.disabled=true;try{const attachment=await chatAttachment(file);await addDoc(collection(db,'publicMessages'),{uid:me.uid,name:myName,text,...attachment,createdAt:serverTimestamp()});input.value='';file.value='';el('publicFileName').textContent=''}catch(err){alert('संदेश/फाइल पाठवता आली नाही: '+(err.code||err.message));console.error(err)}finally{btn.disabled=false}};
+el('privateMessageForm').onsubmit=async e=>{e.preventDefault();const input=el('privateMessageInput'),file=el('privateChatFile'),text=input.value.trim();if((!text&&!file.files.length)||!me||!activeUser)return;const btn=el('privateSendBtn'),rid=roomId(me.uid,activeUser.uid);btn.disabled=true;try{const attachment=await chatAttachment(file);await setDoc(doc(db,'privateRooms',rid),{participants:[me.uid,activeUser.uid].sort(),updatedAt:serverTimestamp()},{merge:true});await addDoc(collection(db,'privateRooms',rid,'messages'),{uid:me.uid,name:myName,text,...attachment,createdAt:serverTimestamp()});input.value='';file.value='';el('privateFileName').textContent=''}catch(err){alert('खाजगी संदेश/फाइल पाठवता आली नाही: '+(err.code||err.message));console.error(err)}finally{btn.disabled=false}};
+const authLayer=el('authLayer'),authError=el('authError');
+function showAuthError(err){authError.textContent=err?.message||'Login करताना त्रुटी आली. Firebase Authentication सेटिंग तपासा.';authError.classList.remove('hidden');}
+function clearAuthError(){authError.textContent='';authError.classList.add('hidden');}
+el('googleLoginBtn').onclick=async()=>{clearAuthError();try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){showAuthError(e)}};
+el('emailLoginForm').onsubmit=async e=>{e.preventDefault();clearAuthError();const email=el('authEmail').value.trim(),password=el('authPassword').value;try{await signInWithEmailAndPassword(auth,email,password)}catch(err){showAuthError(err)}};
+el('emailRegisterForm').onsubmit=async e=>{e.preventDefault();clearAuthError();const name=el('registerName').value.trim(),email=el('registerEmail').value.trim(),password=el('registerPassword').value;if(!name){showAuthError(new Error('तुमचे नाव लिहा.'));return}try{localStorage.setItem('mpsc_chat_name',name);const cred=await createUserWithEmailAndPassword(auth,email,password);await updateProfile(cred.user,{displayName:name})}catch(err){showAuthError(err)}};
+el('showRegisterBtn').onclick=()=>{el('loginPanel').classList.add('hidden');el('registerPanel').classList.remove('hidden');clearAuthError()};
+el('showLoginBtn').onclick=()=>{el('registerPanel').classList.add('hidden');el('loginPanel').classList.remove('hidden');clearAuthError()};
+el('logoutBtn').onclick=()=>signOut(auth);el('loginOpenBtn').onclick=()=>authLayer.classList.remove('hidden');el('guestContinueBtn').onclick=()=>authLayer.classList.add('hidden');
+onAuthStateChanged(auth,async user=>{
+ if(!user){me=null;authLayer.classList.add('hidden');el('appShell').classList.remove('hidden');el('loginOpenBtn').classList.remove('hidden');el('logoutBtn').classList.add('hidden');el('chatStatus').textContent='Guest Mode';el('chatIdentity').textContent='Guest विद्यार्थी';el('guestChatNotice').classList.remove('hidden');el('publicMessageForm').classList.add('hidden');el('publicMessages').innerHTML='<p class="text-sm text-slate-500 text-center py-8">सार्वजनिक संदेश पाहण्यासाठी Firebase Rules मध्ये publicMessages read access चालू करा.</p>';if(stopUsers){stopUsers();stopUsers=null}try{subscribePublic()}catch(e){console.warn(e)}return;}
+ me=user;myName=(user.displayName||localStorage.getItem('mpsc_chat_name')||user.email?.split('@')[0]||'MPSC विद्यार्थी').trim().slice(0,40);
+ localStorage.setItem('mpsc_chat_name',myName);
+ try{await setDoc(doc(db,'chatUsers',me.uid),{uid:me.uid,name:myName,lastSeen:serverTimestamp()},{merge:true});
+ el('loginOpenBtn').classList.add('hidden');el('logoutBtn').classList.remove('hidden');el('guestChatNotice').classList.add('hidden');el('publicMessageForm').classList.remove('hidden');el('chatIdentity').textContent='तुम्ही: '+myName;el('chatStatus').textContent='● Connected';el('chatStatus').className='text-xs px-3 py-2 rounded-full bg-emerald-100 text-emerald-800';
+ authLayer.classList.add('hidden');el('appShell').classList.remove('hidden');subscribePublic();
+ if(stopUsers)stopUsers();stopUsers=onSnapshot(query(collection(db,'chatUsers'),orderBy('lastSeen','desc'),limit(80)),s=>{knownUsers=s.docs.map(d=>d.data());drawUsers()});
+ }catch(err){showAuthError(err);console.error(err)}
+});
+</script>
+<script type="module">
+import { getApp as getAdminApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import { getAuth as getAdminAuth, onAuthStateChanged as onAdminAuth } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import { getFirestore as getAdminDb, collection as adminCollection, addDoc as adminAddDoc, getDocs as adminGetDocs, getDoc as adminGetDoc, query as adminQuery, orderBy as adminOrderBy, limit as adminLimit, serverTimestamp as adminTimestamp, doc as adminDoc, setDoc as adminSetDoc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+const ADMIN_EMAIL='pramodraj9734@gmail.com';
+const cfg={apiKey:'AIzaSyAjuHs17AWgGB523rHiZhrwBgZ3H0pY0r0',authDomain:'mpsc-study-circle.firebaseapp.com',projectId:'mpsc-study-circle',storageBucket:'mpsc-study-circle.firebasestorage.app',messagingSenderId:'790349973942',appId:'1:790349973942:web:d9fba09fbba2ef5eac9917'};
+// Reuse the same default Firebase app/auth session used by the main login module.
+const adminApp=getAdminApp(),adminAuth=getAdminAuth(adminApp),adminDb=getAdminDb(adminApp);
+const $a=id=>document.getElementById(id), escA=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isAdmin=u=>!!u&&String(u.email||'').toLowerCase()===ADMIN_EMAIL;
+let adminUser=null;
+// Count page views (not unique people). Anonymous create is allowed by the matching Firestore rule.
+try{await adminAddDoc(adminCollection(adminDb,'siteVisits'),{path:location.pathname,createdAt:adminTimestamp()})}catch(e){console.warn('Page-view tracking unavailable until Firestore rules are published.',e)}
+let heartbeatTimer=null,activityUser=null,activityTick=0,activitySeconds=0;
+const indiaKeys=()=>{const d=new Date(),parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(d),v=Object.fromEntries(parts.map(p=>[p.type,p.value]));return {day:`${v.year}-${v.month}-${v.day}`,month:`${v.year}-${v.month}`}};
+const durationLabel=n=>{n=Math.max(0,Number(n)||0);const h=Math.floor(n/3600),m=Math.floor(n%3600/60);return h?`${h} तास ${m} मिनिटे`:`${m} मिनिटे`};
+async function writePresence(u,delta=0){
+ const ref=adminDoc(adminDb,'chatUsers',u.uid),keys=indiaKeys();let dayTotal=0,monthTotal=0;
+ try{const snap=await adminGetDoc(ref);const data=snap.exists()?snap.data():{};dayTotal=data.activityDay===keys.day?(Number(data.todaySeconds)||0):0;monthTotal=data.activityMonth===keys.month?(Number(data.monthSeconds)||0):0}catch(e){console.warn('Activity totals read failed',e)}
+ dayTotal+=delta;monthTotal+=delta;
+ await adminSetDoc(ref,{uid:u.uid,name:u.displayName||u.email?.split('@')[0]||'विद्यार्थी',lastSeen:adminTimestamp(),activityDay:keys.day,activityMonth:keys.month,todaySeconds:dayTotal,monthSeconds:monthTotal,online:document.visibilityState==='visible'},{merge:true});
+}
+onAdminAuth(adminAuth,async u=>{
+ adminUser=u;$a('adminNavBtn').classList.toggle('hidden',!isAdmin(u));
+ if(!isAdmin(u)&&!document.getElementById('view-admin')?.classList.contains('hidden'))switchTab('dashboard');
+ if(heartbeatTimer)clearInterval(heartbeatTimer);heartbeatTimer=null;activityUser=u;activityTick=Date.now();activitySeconds=0;
+ if(u){
+  try{await adminAddDoc(adminCollection(adminDb,'loginHistory'),{uid:u.uid,email:u.email||'',name:u.displayName||'',createdAt:adminTimestamp()})}catch(e){console.warn('Login history write failed',e)}
+  try{await writePresence(u,0)}catch(e){console.warn('Presence write failed',e)}
+  heartbeatTimer=setInterval(async()=>{if(!activityUser)return;const now=Date.now(),delta=document.visibilityState==='visible'?Math.min(90,Math.max(0,Math.floor((now-activityTick)/1000))):0;activityTick=now;activitySeconds+=delta;try{await writePresence(activityUser,delta)}catch(e){console.warn('Activity heartbeat failed',e)}},60000);
+ }
+});
+document.addEventListener('visibilitychange',()=>{activityTick=Date.now();if(activityUser&&document.visibilityState==='hidden')writePresence(activityUser,0).catch(()=>{})});
+window.addEventListener('pagehide',()=>{if(activityUser)writePresence(activityUser,0).catch(()=>{})});
+async function loadAdmin(){if(!isAdmin(adminUser)){ $a('adminStatus').textContent='हा विभाग फक्त अधिकृत Admin साठी आहे.';return;}$a('adminStatus').textContent='डेटा लोड होत आहे…';try{
+ const [visits,users,chats,logins]=await Promise.all([
+  adminGetDocs(adminQuery(adminCollection(adminDb,'siteVisits'),adminOrderBy('createdAt','desc'),adminLimit(1000))),
+  adminGetDocs(adminQuery(adminCollection(adminDb,'chatUsers'),adminOrderBy('lastSeen','desc'),adminLimit(500))),
+  adminGetDocs(adminQuery(adminCollection(adminDb,'publicMessages'),adminOrderBy('createdAt','desc'),adminLimit(500))),
+  adminGetDocs(adminQuery(adminCollection(adminDb,'loginHistory'),adminOrderBy('createdAt','desc'),adminLimit(20)))
+ ]);
+ const now=Date.now(), active=users.docs.filter(d=>{const t=d.data().lastSeen?.toDate?.()?.getTime?.()||0;return now-t<2*60*1000}).length, todayKey=indiaKeys().day, monthKey=indiaKeys().month;
+ const todaySeconds=users.docs.reduce((n,d)=>n+(d.data().activityDay===todayKey?(Number(d.data().todaySeconds)||0):0),0), monthSeconds=users.docs.reduce((n,d)=>n+(d.data().activityMonth===monthKey?(Number(d.data().monthSeconds)||0):0),0);
+ $a('admViews').textContent=visits.size;$a('admUsers').textContent=users.size;$a('admChats').textContent=chats.size;$a('admActive').textContent=active;$a('admTodayTime').textContent=durationLabel(todaySeconds);$a('admMonthTime').textContent=durationLabel(monthSeconds);
+ const pages={};visits.docs.forEach(d=>{const p=d.data().path||'/';pages[p]=(pages[p]||0)+1});const top=Object.entries(pages).sort((a,b)=>b[1]-a[1]).slice(0,8);
+ $a('admPages').innerHTML=top.length?top.map(([p,n])=>'<div class="flex justify-between gap-3 border-b border-slate-100 dark:border-slate-800 py-2"><span>'+escA(p)+'</span><b>'+n+'</b></div>').join(''):'अजून page views नाहीत.';
+ $a('admLogins').innerHTML=logins.size?logins.docs.map(d=>{const x=d.data();return '<div class="border-b border-slate-100 dark:border-slate-800 py-2"><b>'+escA(x.email||x.name||'विद्यार्थी')+'</b><div class="text-xs text-slate-500">'+escA(x.createdAt?.toDate?.()?.toLocaleString('mr-IN')||'वेळ उपलब्ध नाही')+'</div></div>'}).join(''):'Login history उपलब्ध नाही.';
+ $a('admStudentList').innerHTML=users.size?users.docs.slice(0,30).map(d=>{const x=d.data(),seen=x.lastSeen?.toDate?.()?.getTime?.()||0,isOnline=now-seen<2*60*1000,day=x.activityDay===todayKey?(Number(x.todaySeconds)||0):0,month=x.activityMonth===monthKey?(Number(x.monthSeconds)||0):0;return '<div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 py-3"><div><div class="font-semibold">'+escA(x.name||'विद्यार्थी')+' <span class="ml-1 text-xs '+(isOnline?'text-emerald-600':'text-slate-400')+'">● '+(isOnline?'Online':'Offline')+'</span></div><div class="text-xs text-slate-500">शेवटचे सक्रिय: '+escA(x.lastSeen?.toDate?.()?.toLocaleString('mr-IN')||'माहिती नाही')+'</div></div><div class="text-right text-xs text-slate-500"><div>आज: <b class="text-slate-700 dark:text-slate-200">'+durationLabel(day)+'</b></div><div>महिना: <b class="text-slate-700 dark:text-slate-200">'+durationLabel(month)+'</b></div></div></div>'}).join(''):'विद्यार्थी डेटा उपलब्ध नाही.';
+ $a('adminStatus').textContent='अद्ययावत: '+new Date().toLocaleString('mr-IN')+' • Online = मागील 2 मिनिटांत heartbeat. वापर वेळ active tab उघडा असताना अंदाजे मोजली जाते; जुन्या वापराची नोंद उपलब्ध नाही.';
+ }catch(e){console.error(e);$a('adminStatus').textContent='डेटा मिळाला नाही. Firebase Firestore Rules अपडेट/Publish करणे आवश्यक आहे: '+(e.code||e.message)}}
+$a('adminRefreshBtn').addEventListener('click',loadAdmin);
+const oldSwitch=window.switchTab;window.switchTab=function(id){if(id==='admin'&&!isAdmin(adminUser)){alert('Admin access आवश्यक आहे.');return}oldSwitch(id);if(id==='admin')loadAdmin()};
+</script>
+<script type="module" src="/features.js"></script>
 </body>
 </html>
