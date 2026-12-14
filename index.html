@@ -9,6 +9,7 @@
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -168,6 +169,10 @@
         </div>
         <p id="auth-error" class="hidden text-xs font-semibold text-rose-600"></p>
         <button id="auth-submit-btn" type="submit" class="w-full py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold shadow-sm transition-colors" data-i18n="auth_login_btn">लॉगिन करा</button>
+        <p class="text-center text-[10px] text-slate-400">किंवा</p>
+        <button id="google-auth-btn" type="button" class="w-full py-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-bold">Google ने लॉगिन करा</button>
+        <button id="phone-auth-btn" type="button" class="w-full py-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-bold">मोबाईल OTP ने लॉगिन करा</button>
+        <div id="recaptcha-container"></div>
       </form>
     </div>
   </div>
@@ -2012,16 +2017,19 @@
     // FIREBASE REAL-TIME CONFIG (Paste your Firebase config here)
     // =========================================================
     const FIREBASE_CONFIG = {
-      apiKey: "",
-      authDomain: "",
-      projectId: "",
-      storageBucket: "",
-      messagingSenderId: "",
-      appId: ""
+      apiKey: "AIzaSyCRVdbVG31ZeYFUaC2VDidmU8mSJT5d1l0",
+      authDomain: "majhi-mpsc-prep-hub.firebaseapp.com",
+      projectId: "majhi-mpsc-prep-hub",
+      storageBucket: "majhi-mpsc-prep-hub.firebasestorage.app",
+      messagingSenderId: "1041177132592",
+      appId: "1:1041177132592:web:4d81a275e05933b1c537f5",
+      measurementId: "G-YMQQ1H8QCD"
     };
-
     let fbDb = null;
+    let fbAuth = null;
     let livePeers = null;
+    let phoneConfirmation = null;
+    let phoneRecaptcha = null;
 
     function getClientId() {
       let cid = null;
@@ -2038,6 +2046,33 @@
       try {
         if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
         fbDb = firebase.firestore();
+        fbAuth = firebase.auth();
+        fbAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
+        fbAuth.onAuthStateChanged(async user => {
+          if (!user) {
+            state.currentUser = null;
+            saveState();
+            if (typeof updateAuthUI === "function") updateAuthUI();
+            return;
+          }
+          let profile = {};
+          try {
+            const snap = await fbDb.collection("student_profiles").doc(user.uid).get();
+            if (snap.exists) profile = snap.data() || {};
+          } catch (err) { console.warn("Student profile unavailable", err); }
+          state.currentUser = {
+            uid: user.uid,
+            name: profile.name || user.displayName || (user.email ? user.email.split("@")[0] : "विद्यार्थी"),
+            identifier: user.email || user.phoneNumber || "",
+            target: profile.target || "Group C",
+            city: profile.city || "महाराष्ट्र"
+          };
+          state.userName = state.currentUser.name + " (" + state.currentUser.city + ")";
+          state.userTarget = state.currentUser.target;
+          saveState();
+          if (typeof updateAuthUI === "function") updateAuthUI();
+          if (typeof renderDashboard === "function") renderDashboard();
+        });
         const badge = document.getElementById("fb-status-badge");
         if (badge) {
           badge.textContent = "🟢 Live Sync";
@@ -3672,60 +3707,62 @@
       document.getElementById("auth-tab-login").addEventListener("click", () => setAuthMode("login"));
       document.getElementById("auth-tab-signup").addEventListener("click", () => setAuthMode("signup"));
 
-      document.getElementById("auth-form").addEventListener("submit", e => {
+      async function saveFirebaseProfile(user, profile) {
+        if (!fbDb || !user) return;
+        await fbDb.collection("student_profiles").doc(user.uid).set({
+          name: profile.name || user.displayName || "विद्यार्थी",
+          target: profile.target || "Group C",
+          city: profile.city || "महाराष्ट्र",
+          email: user.email || null, phoneNumber: user.phoneNumber || null,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true });
+      }
+      function showAuthError(message) {
+        const el = document.getElementById("auth-error"); el.textContent = message; el.classList.remove("hidden");
+      }
+      document.getElementById("auth-form").addEventListener("submit", async e => {
         e.preventDefault();
-        const errEl = document.getElementById("auth-error");
-        errEl.classList.add("hidden");
-        const identifier = document.getElementById("auth-identifier").value.trim().toLowerCase();
+        const errEl = document.getElementById("auth-error"); errEl.classList.add("hidden");
+        if (!fbAuth) return showAuthError("Firebase Authentication सुरू झाले नाही.");
+        const email = document.getElementById("auth-identifier").value.trim().toLowerCase();
         const password = document.getElementById("auth-password").value;
-        if (!state.accounts) state.accounts = [];
-
-        if (authMode === "signup") {
-          const name = document.getElementById("auth-name").value.trim();
-          const target = document.getElementById("auth-target").value;
-          const city = document.getElementById("auth-city").value.trim() || "महाराष्ट्र";
-          if (!name) {
-            errEl.textContent = state.lang === "mr" ? "कृपया तुमचे पूर्ण नाव टाका." : "Please enter your full name.";
-            errEl.classList.remove("hidden");
-            return;
-          }
-          if (state.accounts.some(a => a.identifier === identifier)) {
-            errEl.textContent = state.lang === "mr" ? "हे खाते आधीच नोंदवलेले आहे, कृपया लॉगिन करा." : "Account already exists. Please login.";
-            errEl.classList.remove("hidden");
-            return;
-          }
-          const newAcc = { name, identifier, password, target, city };
-          state.accounts.push(newAcc);
-          state.currentUser = { name, identifier, target, city };
-        } else {
-          const found = state.accounts.find(a => a.identifier === identifier && a.password === password);
-          if (!found) {
-            errEl.textContent = state.lang === "mr" ? "चुकीचा ईमेल/मोबाईल किंवा पासवर्ड! नवीन असल्यास 'नवीन खाते' निवडा." : "Invalid credentials! Switch to Register if new.";
-            errEl.classList.remove("hidden");
-            return;
-          }
-          state.currentUser = { name: found.name, identifier: found.identifier, target: found.target, city: found.city };
-        }
-
-        state.userName = `${state.currentUser.name} (${state.currentUser.city})`;
-        state.userTarget = state.currentUser.target;
-        saveState();
-        updateAuthUI();
-        document.getElementById("auth-modal").classList.add("hidden");
-        renderDashboard();
-        showToast(state.lang === "mr" ? `स्वागत आहे, ${state.currentUser.name}!` : `Welcome, ${state.currentUser.name}!`, "success");
+        if (!email.includes("@")) return showAuthError("ईमेल आणि पासवर्ड वापरा. मोबाईलसाठी OTP लॉगिन निवडा.");
+        const submit = document.getElementById("auth-submit-btn");
+        try {
+          submit.disabled = true; submit.textContent = "कृपया थांबा...";
+          if (authMode === "signup") {
+            const name = document.getElementById("auth-name").value.trim();
+            if (!name) throw new Error("कृपया तुमचे पूर्ण नाव टाका.");
+            if (password.length < 6) throw new Error("पासवर्ड किमान ६ अक्षरांचा असावा.");
+            const credential = await fbAuth.createUserWithEmailAndPassword(email, password);
+            await saveFirebaseProfile(credential.user, { name, target: document.getElementById("auth-target").value, city: document.getElementById("auth-city").value.trim() || "महाराष्ट्र" });
+          } else { await fbAuth.signInWithEmailAndPassword(email, password); }
+          document.getElementById("auth-modal").classList.add("hidden");
+        } catch (error) {
+          const map = { "auth/email-already-in-use":"हा ईमेल आधीच नोंदणीकृत आहे. लॉगिन करा.", "auth/invalid-email":"योग्य ईमेल पत्ता टाका.", "auth/invalid-credential":"ईमेल किंवा पासवर्ड चुकीचा आहे.", "auth/weak-password":"पासवर्ड किमान ६ अक्षरांचा असावा.", "auth/too-many-requests":"अनेक प्रयत्न झाले. थोड्या वेळाने पुन्हा प्रयत्न करा." };
+          showAuthError(map[error.code] || error.message || "लॉगिन अयशस्वी.");
+        } finally { submit.disabled = false; submit.textContent = authMode === "signup" ? "खाते तयार करा" : t("auth_login_btn"); }
       });
-
-      document.getElementById("header-logout-btn").addEventListener("click", () => {
-        state.currentUser = null;
-        saveState();
-        updateAuthUI();
-        renderDashboard();
-        showToast(state.lang === "mr" ? "तुम्ही लॉगआउट झाला आहात." : "Logged out.", "info");
+      document.getElementById("google-auth-btn").addEventListener("click", async () => {
+        try { await fbAuth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); document.getElementById("auth-modal").classList.add("hidden"); }
+        catch (error) { showAuthError(error.message || "Google लॉगिन अयशस्वी."); }
       });
-
+      document.getElementById("phone-auth-btn").addEventListener("click", async () => {
+        const raw = document.getElementById("auth-identifier").value.trim().replace(/[\\s()-]/g, "");
+        if (!/^[+]?[0-9]{10,13}$/.test(raw)) return showAuthError("मोबाईल नंबर टाका. उदा. +919876543210");
+        const phone = raw.startsWith("+") ? raw : "+91" + raw;
+        try {
+          if (!phoneRecaptcha) phoneRecaptcha = new firebase.auth.RecaptchaVerifier("recaptcha-container", { size: "invisible" }, fbAuth);
+          await phoneRecaptcha.render(); phoneConfirmation = await fbAuth.signInWithPhoneNumber(phone, phoneRecaptcha);
+          const otp = window.prompt("SMS द्वारे आलेला ६ अंकी OTP टाका:");
+          if (otp) { await phoneConfirmation.confirm(otp.trim()); document.getElementById("auth-modal").classList.add("hidden"); }
+        } catch (error) { if (phoneRecaptcha) { try { phoneRecaptcha.clear(); } catch (_) {} phoneRecaptcha = null; } showAuthError(error.message || "OTP लॉगिन अयशस्वी."); }
+      });
+      document.getElementById("header-logout-btn").addEventListener("click", async () => {
+        try { if (fbAuth) await fbAuth.signOut(); state.currentUser = null; saveState(); updateAuthUI(); renderDashboard(); showToast("तुम्ही लॉगआउट झाला आहात.", "info"); }
+        catch (error) { showToast("लॉगआउट करता आले नाही.", "error"); }
+      });
       updateAuthUI();
-
       // GK & Current Affairs Controls
       document.getElementById("gk-category").addEventListener("change", renderGK);
       document.getElementById("ca-form").addEventListener("submit", e => {
