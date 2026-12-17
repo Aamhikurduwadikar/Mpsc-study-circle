@@ -7,9 +7,10 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -34,7 +35,36 @@
     body.dark-mode .text-slate-900, body.dark-mode .text-slate-800 { color: #f8fafc !important; }
     body.dark-mode .text-slate-700, body.dark-mode .text-slate-600, body.dark-mode .text-slate-500 { color: #cbd5e1 !important; }
     body.dark-mode input, body.dark-mode select, body.dark-mode textarea { background-color: #0f172a !important; color: #f8fafc !important; border-color: #475569 !important; }
+    .mpsc-map-stage { position: relative; border-radius: 1rem; overflow: hidden; background: #0f172a; box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.55); }
+    .mpsc-map-vignette { pointer-events: none; position: absolute; inset: 0; z-index: 400; box-shadow: inset 0 0 60px rgba(2, 6, 23, 0.65); }
+    .mpsc-pulse-pin { position: relative; width: 18px; height: 18px; cursor: pointer; }
+    .mpsc-pulse-dot { width: 12px; height: 12px; margin: 3px; border-radius: 9999px; background: #f97316; border: 2px solid #fff7ed; box-shadow: 0 0 10px rgba(249, 115, 22, 0.9); position: relative; z-index: 3; transition: transform 0.25s ease, background 0.25s ease; }
+    .mpsc-pulse-ring { position: absolute; top: -4px; left: -4px; width: 26px; height: 26px; border-radius: 9999px; border: 2px solid rgba(251, 146, 60, 0.75); background: rgba(249, 115, 22, 0.18); animation: mpscPulse 2s infinite ease-out; z-index: 1; }
+    .mpsc-pulse-pin.active .mpsc-pulse-dot { background: #38bdf8; border-color: #ffffff; transform: scale(1.35); box-shadow: 0 0 18px rgba(56, 189, 248, 1), 0 0 34px rgba(249, 115, 22, 0.85); }
+    .mpsc-pulse-pin.active .mpsc-pulse-ring { border-color: #38bdf8; background: rgba(56, 189, 248, 0.22); animation: mpscSonar 1.4s infinite ease-out; }
+    .mpsc-pulse-pin.active::after { content: ""; position: absolute; top: -10px; left: -10px; width: 38px; height: 38px; border-radius: 9999px; border: 2px solid rgba(251, 191, 36, 0.9); animation: mpscSonar 1.4s 0.45s infinite ease-out; z-index: 0; pointer-events: none; }
+    @keyframes mpscPulse { 0% { transform: scale(0.65); opacity: 0.9; } 100% { transform: scale(2.0); opacity: 0; } }
+    @keyframes mpscSonar { 0% { transform: scale(0.45); opacity: 1; } 100% { transform: scale(2.6); opacity: 0; } }
+    .mpsc-comet { width: 14px; height: 14px; border-radius: 9999px; background: radial-gradient(circle, #fef08a 0%, #f97316 55%, rgba(249,115,22,0) 100%); box-shadow: 0 0 16px #facc15, 0 0 28px #f97316; }
+    .mpsc-route-base { stroke-dasharray: 6 8; animation: mpscDashFlow 18s linear infinite; }
+    .mpsc-route-active { stroke-dasharray: 10 8; animation: mpscDashFlow 1.8s linear infinite; filter: drop-shadow(0 0 6px rgba(251, 146, 60, 0.95)); }
+    @keyframes mpscDashFlow { to { stroke-dashoffset: -180; } }
+    .mpsc-hud-card { position: absolute; left: 14px; bottom: 18px; z-index: 500; max-width: 340px; width: calc(100% - 28px); background: rgba(15, 23, 42, 0.88); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(251, 146, 60, 0.45); border-radius: 1rem; color: #f8fafc; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45); transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease; }
+    .mpsc-hud-card.hud-hidden { opacity: 0; transform: translateY(16px) scale(0.97); pointer-events: none; }
+    .mpsc-hud-card.hud-visible { opacity: 1; transform: translateY(0) scale(1); }
+    .mpsc-map-top-badge { position: absolute; top: 12px; left: 12px; z-index: 500; display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 9999px; background: rgba(15, 23, 42, 0.82); backdrop-filter: blur(8px); border: 1px solid rgba(148, 163, 184, 0.3); color: #f8fafc; font-size: 11px; font-weight: 700; }
+    .mpsc-live-dot { width: 7px; height: 7px; border-radius: 9999px; background: #22c55e; box-shadow: 0 0 8px #22c55e; animation: mpscBlink 1.2s infinite; }
+    @keyframes mpscBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+    .mpsc-progress-track { height: 4px; width: 100%; background: rgba(255,255,255,0.14); border-radius: 9999px; overflow: hidden; }
+    .mpsc-progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #f97316, #facc15, #38bdf8); border-radius: 9999px; }
   </style>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#ea580c" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="माझी MPSC" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
 </head>
 <body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
 
@@ -106,7 +136,14 @@
     </div>
 
     <div class="p-3 border-t border-slate-100 space-y-2 bg-slate-50">
-      <a href="/MajhiMPSC_PrepHub.apk" download="Majhi-MPSC.apk" class="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition-colors">
+      <button id="pwa-install-btn" type="button" class="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-gradient-to-r from-orange-600 to-amber-500 hover:from-orange-700 hover:to-amber-600 text-white text-xs font-bold shadow-xs transition-colors">
+        <i data-lucide="smartphone" class="w-4 h-4"></i>
+        <span>अ‍ॅप इन्स्टॉल करा (PWA)</span>
+      </button>
+      <div id="pwa-install-tip" class="hidden p-2.5 rounded-xl bg-orange-50 border border-orange-200 text-[11px] text-orange-900 leading-relaxed">
+        <strong>इन्स्टॉल करण्यासाठी:</strong> Android Chrome मध्ये <strong>⋮ → Install app / Add to Home screen</strong> दाबा. iPhone Safari मध्ये <strong>Share (↑) → Add to Home Screen</strong> निवडा.
+      </div>
+      <a href="https://mpscstudycircle.in/majhi-mpsc.apk" download="Majhi-MPSC.apk" class="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition-colors">
         <i data-lucide="download" class="w-4 h-4"></i>
         <span data-i18n="download_apk">Android App (.apk) डाउनलोड करा</span>
       </a>
@@ -169,10 +206,6 @@
         </div>
         <p id="auth-error" class="hidden text-xs font-semibold text-rose-600"></p>
         <button id="auth-submit-btn" type="submit" class="w-full py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold shadow-sm transition-colors" data-i18n="auth_login_btn">लॉगिन करा</button>
-        <p class="text-center text-[10px] text-slate-400">किंवा</p>
-        <button id="google-auth-btn" type="button" class="w-full py-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-bold">Google ने लॉगिन करा</button>
-        <button id="phone-auth-btn" type="button" class="w-full py-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-bold">मोबाईल OTP ने लॉगिन करा</button>
-        <div id="recaptcha-container"></div>
       </form>
     </div>
   </div>
@@ -858,6 +891,66 @@
 
     <!-- TAB 9: MAHARASHTRA GK HUB & CURRENT AFFAIRS -->
     <section id="view-gk" class="tab-view hidden space-y-6 fade-in">
+      <!-- Cinematic Animated Maharashtra GK Map -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-xs space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="sparkles" class="w-5 h-5 text-orange-600"></i>
+              <span data-i18n="map_title">अ‍ॅनिमेटेड महाराष्ट्र GK नकाशा</span>
+              <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-orange-100 text-orange-700 uppercase tracking-wide">LIVE ANIMATION</span>
+            </h2>
+            <p class="text-xs text-slate-500" data-i18n="map_subtitle">नकाशावरील पिनवर क्लिक करा किंवा 'अ‍ॅनिमेशन प्ले' करून प्रवास मार्ग व महत्त्वाची MPSC ठिकाणे पहा</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex rounded-xl bg-slate-100 p-0.5 border border-slate-200 text-[11px] font-bold">
+              <button id="map-style-dark" type="button" class="map-style-btn px-2.5 py-1.5 rounded-lg bg-slate-900 text-white transition-colors">डार्क</button>
+              <button id="map-style-sat" type="button" class="map-style-btn px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition-colors">सॅटेलाईट</button>
+              <button id="map-style-topo" type="button" class="map-style-btn px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition-colors">भौगोलिक</button>
+            </div>
+            <button id="map-prev-btn" type="button" title="मागील ठिकाण" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors">◀</button>
+            <button id="map-tour-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-orange-600 to-amber-500 hover:from-orange-700 hover:to-amber-600 text-white text-xs font-bold shadow-sm transition-all">
+              <i data-lucide="play" class="w-3.5 h-3.5"></i>
+              <span id="map-tour-label" data-i18n="map_tour_start">नकाशा टूर सुरू करा</span>
+            </button>
+            <button id="map-next-btn" type="button" title="पुढील ठिकाण" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors">▶</button>
+            <button id="map-speed-btn" type="button" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">1x</button>
+            <button id="map-reset-btn" type="button" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold" data-i18n="reset_btn">रीसेट</button>
+          </div>
+        </div>
+
+        <div class="mpsc-map-stage">
+          <div class="mpsc-map-top-badge">
+            <span class="mpsc-live-dot"></span>
+            <span id="map-stage-status">महाराष्ट्र दर्शन • ९ प्रमुख ठिकाणे</span>
+          </div>
+          <div id="maha-map" class="w-full z-10" style="height: 430px;"></div>
+          <div class="mpsc-map-vignette"></div>
+
+          <!-- Floating Animated HUD Card -->
+          <div id="mpsc-hud-card" class="mpsc-hud-card hud-hidden p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span id="hud-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-500/20 text-orange-300 border border-orange-400/40">MPSC विशेष</span>
+              <span id="hud-step" class="text-[11px] font-bold text-slate-300">1 / 9</span>
+            </div>
+            <div>
+              <h3 id="hud-title" class="text-sm sm:text-base font-extrabold text-white leading-snug">मुंबई (राजधानी)</h3>
+              <p id="hud-info" class="text-xs text-slate-200/90 mt-1 leading-relaxed">महाराष्ट्राची राजधानी • कोकण विभाग • देशाची आर्थिक राजधानी.</p>
+            </div>
+            <div class="space-y-1">
+              <div class="mpsc-progress-track">
+                <div id="hud-progress" class="mpsc-progress-fill"></div>
+              </div>
+              <div class="flex items-center justify-between text-[10px] text-slate-400 font-medium">
+                <span id="hud-coords">19.08°N, 72.88°E</span>
+                <span id="hud-next-hint">पुढील थांबा →</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="map-pills" class="flex flex-wrap gap-1.5"></div>
+      </div>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <!-- Left: Maharashtra GK Reference Hub -->
         <div class="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-xs space-y-4">
@@ -1179,7 +1272,7 @@
         © 2026 <span class="text-orange-600 font-bold">माझी MPSC (mpscstudycircle.in)</span> — MPSC Study Circle
       </div>
       <div class="flex flex-wrap items-center justify-center gap-4 font-semibold">
-        <a href="/MajhiMPSC_PrepHub.apk" download="Majhi-MPSC.apk" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-colors">
+        <a href="https://mpscstudycircle.in/majhi-mpsc.apk" download="Majhi-MPSC.apk" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-colors">
           <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
           <span data-i18n="download_apk_short">Download APK</span>
         </a>
@@ -1219,6 +1312,10 @@
         tab_tools: "फ्लॅशकार्ड्स व पुस्तके",
         tab_omr: "100 प्रश्न OMR",
         tab_gk: "महाराष्ट्र GK व चालू घडामोडी",
+        map_title: "अ‍ॅनिमेटेड महाराष्ट्र GK नकाशा",
+        map_subtitle: "नकाशावरील पिनवर क्लिक करा किंवा 'नकाशा टूर' सुरू करून महत्त्वाची MPSC ठिकाणे पहा",
+        map_tour_start: "नकाशा टूर सुरू करा",
+        map_tour_stop: "टूर थांबवा",
         gk_title: "महाराष्ट्र विशेष तक्ता (Maharashtra GK)",
         gk_subtitle: "प्रशासकीय विभाग, नद्या-धरणे, घाट, राष्ट्रीय उद्याने व समाजसुधारक",
         ca_title: "चालू घडामोडी व संपादकीय",
@@ -1404,6 +1501,10 @@
         tab_tools: "Flashcards & Books",
         tab_omr: "100Q OMR Sheet",
         tab_gk: "Maha GK & Current",
+        map_title: "Animated Maharashtra GK Map",
+        map_subtitle: "Tap pulsing pins or start the animated tour to revise key MPSC landmarks",
+        map_tour_start: "Start Map Tour",
+        map_tour_stop: "Stop Tour",
         gk_title: "Maharashtra GK Quick Reference",
         gk_subtitle: "Divisions, Rivers & Dams, Ghats, National Parks & Social Reformers",
         ca_title: "Current Affairs & Editorial Notes",
@@ -2017,19 +2118,16 @@
     // FIREBASE REAL-TIME CONFIG (Paste your Firebase config here)
     // =========================================================
     const FIREBASE_CONFIG = {
-      apiKey: "AIzaSyCRVdbVG31ZeYFUaC2VDidmU8mSJT5d1l0",
-      authDomain: "majhi-mpsc-prep-hub.firebaseapp.com",
-      projectId: "majhi-mpsc-prep-hub",
-      storageBucket: "majhi-mpsc-prep-hub.firebasestorage.app",
-      messagingSenderId: "1041177132592",
-      appId: "1:1041177132592:web:4d81a275e05933b1c537f5",
-      measurementId: "G-YMQQ1H8QCD"
+      apiKey: "",
+      authDomain: "",
+      projectId: "",
+      storageBucket: "",
+      messagingSenderId: "",
+      appId: ""
     };
+
     let fbDb = null;
-    let fbAuth = null;
     let livePeers = null;
-    let phoneConfirmation = null;
-    let phoneRecaptcha = null;
 
     function getClientId() {
       let cid = null;
@@ -2046,33 +2144,6 @@
       try {
         if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
         fbDb = firebase.firestore();
-        fbAuth = firebase.auth();
-        fbAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
-        fbAuth.onAuthStateChanged(async user => {
-          if (!user) {
-            state.currentUser = null;
-            saveState();
-            if (typeof updateAuthUI === "function") updateAuthUI();
-            return;
-          }
-          let profile = {};
-          try {
-            const snap = await fbDb.collection("student_profiles").doc(user.uid).get();
-            if (snap.exists) profile = snap.data() || {};
-          } catch (err) { console.warn("Student profile unavailable", err); }
-          state.currentUser = {
-            uid: user.uid,
-            name: profile.name || user.displayName || (user.email ? user.email.split("@")[0] : "विद्यार्थी"),
-            identifier: user.email || user.phoneNumber || "",
-            target: profile.target || "Group C",
-            city: profile.city || "महाराष्ट्र"
-          };
-          state.userName = state.currentUser.name + " (" + state.currentUser.city + ")";
-          state.userTarget = state.currentUser.target;
-          saveState();
-          if (typeof updateAuthUI === "function") updateAuthUI();
-          if (typeof renderDashboard === "function") renderDashboard();
-        });
         const badge = document.getElementById("fb-status-badge");
         if (badge) {
           badge.textContent = "🟢 Live Sync";
@@ -2200,11 +2271,7 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return defaults;
-        const saved = JSON.parse(raw);
-        // Remove legacy browser-only accounts that stored passwords in plain text.
-        saved.accounts = [];
-        saved.currentUser = null; // Firebase Auth is now the only source of signed-in identity.
-        return { ...defaults, ...saved };
+        return { ...defaults, ...JSON.parse(raw) };
       } catch (e) {
         return defaults;
       }
@@ -3190,7 +3257,248 @@
     // =========================================================
     // 10E. MAHARASHTRA GK HUB & CURRENT AFFAIRS
     // =========================================================
+    const MAHA_MAP_POINTS = [
+      { id: "mp1", name: "मुंबई (राजधानी)", badge: "राजधानी व कोकण", lat: 19.0760, lng: 72.8777, info: "महाराष्ट्राची राजधानी • कोकण विभाग • देशाची आर्थिक राजधानी." },
+      { id: "mp2", name: "पुणे (शैक्षणिक केंद्र)", badge: "पुणे विभाग", lat: 18.5204, lng: 73.8567, info: "पूर्वेचे ऑक्सफर्ड • मुळा-मुठा संगम • सावित्रीबाई फुले पुणे विद्यापीठ." },
+      { id: "mp5", name: "कोयना धरण (शिवाजी सागर)", badge: "जलविद्युत प्रकल्प", lat: 17.4022, lng: 73.7513, info: "सातारा जिल्हा • कोयना नदीवर महाराष्ट्राचा प्रमुख जलविद्युत प्रकल्प." },
+      { id: "mp3", name: "कळसूबाई शिखर (१६४६ मी.)", badge: "सर्वोच्च शिखर", lat: 19.6011, lng: 73.7092, info: "महाराष्ट्रातील सर्वोच्च शिखर • अकोले तालुका, अहिल्यानगर जिल्हा." },
+      { id: "mp4", name: "त्र्यंबकेश्वर (गोदावरी उगम)", badge: "नदी उगम", lat: 19.9358, lng: 73.5271, info: "नाशिक जिल्हा • दक्षिण गंगा गोदावरीचा उगम व १२ ज्योतिर्लिंगांपैकी एक." },
+      { id: "mp6", name: "जायकवाडी धरण (नाथसागर)", badge: "मराठवाडा", lat: 19.4848, lng: 75.3687, info: "पैठण, छ. संभाजीनगर • गोदावरी नदीवरील सर्वात मोठे मातीचे धरण." },
+      { id: "mp7", name: "लोणार सरोवर (रामसर स्थळ)", badge: "भौगोलिक आश्चर्य", lat: 19.9750, lng: 76.5075, info: "बुलढाणा जिल्हा • उल्कापातापासून तयार झालेले खाऱ्या पाण्याचे सरोवर." },
+      { id: "mp8", name: "ताडोबा-अंधारी (व्याघ्र प्रकल्प)", badge: "राष्ट्रीय उद्यान", lat: 20.1075, lng: 79.3255, info: "चंद्रपूर जिल्हा • महाराष्ट्रातील पहिले व प्रसिद्ध राष्ट्रीय उद्यान." },
+      { id: "mp9", name: "नागपूर (उपराजधानी)", badge: "विदर्भ", lat: 21.1458, lng: 79.0882, info: "हिवाळी अधिवेशन केंद्र • झिरो माईल • संत्र्यांचे शहर." }
+    ];
+
+    const MAHA_TILE_LAYERS = {
+      dark: "https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+      sat: "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      topo: "https://services.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}"
+    };
+
+    let mahaMap = null;
+    let mahaTileLayer = null;
+    let mahaMarkers = {};
+    let activeRouteLayer = null;
+    let cometMarker = null;
+    let cometAnimFrame = null;
+    let mapTourTimer = null;
+    let mapTourIdx = 0;
+    let mapTourSpeed = 1;
+    let currentFocusIdx = -1;
+    let progressTimer = null;
+
+    function buildCurveCoords(fromPt, toPt, steps = 40) {
+      const midLat = (fromPt.lat + toPt.lat) / 2;
+      const midLng = (fromPt.lng + toPt.lng) / 2;
+      const dLat = toPt.lat - fromPt.lat;
+      const dLng = toPt.lng - fromPt.lng;
+      const ctrlLat = midLat + (-dLng) * 0.18;
+      const ctrlLng = midLng + dLat * 0.18;
+      const pts = [];
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const inv = 1 - t;
+        const lat = inv * inv * fromPt.lat + 2 * inv * t * ctrlLat + t * t * toPt.lat;
+        const lng = inv * inv * fromPt.lng + 2 * inv * t * ctrlLng + t * t * toPt.lng;
+        pts.push([lat, lng]);
+      }
+      return pts;
+    }
+
+    function updateMapPillHighlight(idx) {
+      document.querySelectorAll("#map-pills [data-fly-idx]").forEach(btn => {
+        const bIdx = Number(btn.getAttribute("data-fly-idx"));
+        if (bIdx === idx) {
+          btn.className = "px-2.5 py-1 rounded-full bg-orange-600 text-white text-[11px] font-bold shadow-xs transition-all scale-105";
+        } else {
+          btn.className = "px-2.5 py-1 rounded-full bg-slate-100 hover:bg-orange-100 hover:text-orange-800 text-[11px] font-semibold text-slate-700 transition-colors";
+        }
+      });
+    }
+
+    function startProgressBar(durationMs) {
+      const fill = document.getElementById("hud-progress");
+      if (!fill) return;
+      if (progressTimer) cancelAnimationFrame(progressTimer);
+      fill.style.width = "0%";
+      const start = performance.now();
+      const tick = (now) => {
+        const pct = Math.min(100, ((now - start) / durationMs) * 100);
+        fill.style.width = pct + "%";
+        if (pct < 100 && mapTourTimer) {
+          progressTimer = requestAnimationFrame(tick);
+        }
+      };
+      progressTimer = requestAnimationFrame(tick);
+    }
+
+    function animateRouteAndFocus(targetIdx, dwellMs = 4200) {
+      if (!mahaMap) return;
+      const toPt = MAHA_MAP_POINTS[targetIdx];
+      const fromPt = currentFocusIdx >= 0 ? MAHA_MAP_POINTS[currentFocusIdx] : null;
+      const nextPt = MAHA_MAP_POINTS[(targetIdx + 1) % MAHA_MAP_POINTS.length];
+
+      // Clear previous marker active classes
+      Object.values(mahaMarkers).forEach(mk => {
+        const el = mk.getElement();
+        if (el) {
+          const pin = el.querySelector(".mpsc-pulse-pin");
+          if (pin) pin.classList.remove("active");
+        }
+      });
+
+      if (cometAnimFrame) { cancelAnimationFrame(cometAnimFrame); cometAnimFrame = null; }
+      if (activeRouteLayer) { mahaMap.removeLayer(activeRouteLayer); activeRouteLayer = null; }
+      if (cometMarker) { mahaMap.removeLayer(cometMarker); cometMarker = null; }
+
+      const animDuration = Math.max(700, Math.round(1300 / mapTourSpeed));
+
+      // Smooth cinematic flyTo
+      mahaMap.flyTo([toPt.lat, toPt.lng], 8, {
+        duration: animDuration / 1000,
+        easeLinearity: 0.25
+      });
+
+      // Animate curved glowing route + comet dot if moving between two landmarks
+      if (fromPt && fromPt.id !== toPt.id) {
+        const curve = buildCurveCoords(fromPt, toPt, 48);
+        activeRouteLayer = L.polyline([], {
+          color: "#fb923c",
+          weight: 4,
+          opacity: 0.95,
+          className: "mpsc-route-active"
+        }).addTo(mahaMap);
+
+        cometMarker = L.marker(curve[0], {
+          icon: L.divIcon({ className: "", html: '<div class="mpsc-comet"></div>', iconSize: [14, 14], iconAnchor: [7, 7] }),
+          interactive: false,
+          zIndexOffset: 1000
+        }).addTo(mahaMap);
+
+        const startT = performance.now();
+        const stepComet = (now) => {
+          const p = Math.min(1, (now - startT) / animDuration);
+          const eased = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+          const drawCount = Math.max(2, Math.floor(eased * (curve.length - 1)) + 1);
+          activeRouteLayer.setLatLngs(curve.slice(0, drawCount));
+          const posIdx = Math.min(curve.length - 1, Math.floor(eased * (curve.length - 1)));
+          cometMarker.setLatLng(curve[posIdx]);
+          if (p < 1) {
+            cometAnimFrame = requestAnimationFrame(stepComet);
+          }
+        };
+        cometAnimFrame = requestAnimationFrame(stepComet);
+      }
+
+      // Highlight active pin & show floating glass HUD card
+      const activeMk = mahaMarkers[toPt.id];
+      if (activeMk && activeMk.getElement()) {
+        const pin = activeMk.getElement().querySelector(".mpsc-pulse-pin");
+        if (pin) pin.classList.add("active");
+      }
+
+      document.getElementById("hud-badge").textContent = toPt.badge || "MPSC विशेष";
+      document.getElementById("hud-step").textContent = `${targetIdx + 1} / ${MAHA_MAP_POINTS.length}`;
+      document.getElementById("hud-title").textContent = toPt.name;
+      document.getElementById("hud-info").textContent = toPt.info;
+      document.getElementById("hud-coords").textContent = `${toPt.lat.toFixed(2)}°N, ${toPt.lng.toFixed(2)}°E`;
+      document.getElementById("hud-next-hint").textContent = `पुढील: ${nextPt.name.split(" ")[0]} →`;
+      document.getElementById("map-stage-status").textContent = `${targetIdx + 1}/${MAHA_MAP_POINTS.length} • ${toPt.name}`;
+
+      const hud = document.getElementById("mpsc-hud-card");
+      hud.classList.remove("hud-hidden");
+      hud.classList.add("hud-visible");
+
+      if (mapTourTimer) {
+        startProgressBar(dwellMs);
+      } else {
+        document.getElementById("hud-progress").style.width = "100%";
+      }
+
+      updateMapPillHighlight(targetIdx);
+      currentFocusIdx = targetIdx;
+      mapTourIdx = targetIdx;
+    }
+
+    function switchMapStyle(styleKey) {
+      if (!mahaMap || !MAHA_TILE_LAYERS[styleKey]) return;
+      if (mahaTileLayer) mahaMap.removeLayer(mahaTileLayer);
+      mahaTileLayer = L.tileLayer(MAHA_TILE_LAYERS[styleKey], {
+        attribution: "Tiles © Esri"
+      }).addTo(mahaMap);
+      mahaTileLayer.bringToBack();
+      document.querySelectorAll(".map-style-btn").forEach(btn => {
+        btn.className = "map-style-btn px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition-colors";
+      });
+      const activeBtn = document.getElementById("map-style-" + styleKey);
+      if (activeBtn) {
+        activeBtn.className = "map-style-btn px-2.5 py-1.5 rounded-lg bg-slate-900 text-white transition-colors";
+      }
+    }
+
+    function initMahaMap() {
+      if (typeof L === "undefined") return;
+      if (!mahaMap) {
+        mahaMap = L.map("maha-map", { zoomControl: true }).setView([19.4, 75.8], 6);
+        mahaTileLayer = L.tileLayer(MAHA_TILE_LAYERS.dark, {
+          attribution: "Tiles © Esri"
+        }).addTo(mahaMap);
+
+        // Draw subtle animated dashed route loop connecting all landmarks
+        const loopCoords = MAHA_MAP_POINTS.map(p => [p.lat, p.lng]);
+        L.polyline(loopCoords, {
+          color: "#f97316",
+          weight: 2,
+          opacity: 0.42,
+          className: "mpsc-route-base"
+        }).addTo(mahaMap);
+
+        const makePulseIcon = () => L.divIcon({
+          className: "custom-div-icon",
+          html: '<div class="mpsc-pulse-pin"><div class="mpsc-pulse-ring"></div><div class="mpsc-pulse-dot"></div></div>',
+          iconSize: [18, 18],
+          iconAnchor: [9, 9]
+        });
+
+        MAHA_MAP_POINTS.forEach((pt, idx) => {
+          const mk = L.marker([pt.lat, pt.lng], { icon: makePulseIcon() }).addTo(mahaMap);
+          mk.on("click", () => {
+            if (mapTourTimer) {
+              clearInterval(mapTourTimer);
+              mapTourTimer = null;
+              document.getElementById("map-tour-label").textContent = t("map_tour_start");
+            }
+            animateRouteAndFocus(idx);
+          });
+          mahaMarkers[pt.id] = mk;
+        });
+
+        const pillsBox = document.getElementById("map-pills");
+        pillsBox.innerHTML = MAHA_MAP_POINTS.map((pt, idx) => `
+          <button data-fly-idx="${idx}" type="button" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-orange-100 hover:text-orange-800 text-[11px] font-semibold text-slate-700 transition-colors">📍 ${pt.name}</button>
+        `).join("");
+        pillsBox.querySelectorAll("[data-fly-idx]").forEach(b => {
+          b.addEventListener("click", () => {
+            const idx = Number(b.getAttribute("data-fly-idx"));
+            if (mapTourTimer) {
+              clearInterval(mapTourTimer);
+              mapTourTimer = null;
+              document.getElementById("map-tour-label").textContent = t("map_tour_start");
+            }
+            animateRouteAndFocus(idx);
+          });
+        });
+
+        // Style switcher buttons
+        document.getElementById("map-style-dark").addEventListener("click", () => switchMapStyle("dark"));
+        document.getElementById("map-style-sat").addEventListener("click", () => switchMapStyle("sat"));
+        document.getElementById("map-style-topo").addEventListener("click", () => switchMapStyle("topo"));
+      }
+      setTimeout(() => { if (mahaMap) mahaMap.invalidateSize(); }, 180);
+    }
+
     function renderGK() {
+      initMahaMap();
       const cat = document.getElementById("gk-category").value;
       const items = MAHA_GK_DATA[cat] || [];
       document.getElementById("gk-content-grid").innerHTML = items.map(it => `
@@ -3711,62 +4019,60 @@
       document.getElementById("auth-tab-login").addEventListener("click", () => setAuthMode("login"));
       document.getElementById("auth-tab-signup").addEventListener("click", () => setAuthMode("signup"));
 
-      async function saveFirebaseProfile(user, profile) {
-        if (!fbDb || !user) return;
-        await fbDb.collection("student_profiles").doc(user.uid).set({
-          name: profile.name || user.displayName || "विद्यार्थी",
-          target: profile.target || "Group C",
-          city: profile.city || "महाराष्ट्र",
-          email: user.email || null, phoneNumber: user.phoneNumber || null,
-          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-        }, { merge: true });
-      }
-      function showAuthError(message) {
-        const el = document.getElementById("auth-error"); el.textContent = message; el.classList.remove("hidden");
-      }
-      document.getElementById("auth-form").addEventListener("submit", async e => {
+      document.getElementById("auth-form").addEventListener("submit", e => {
         e.preventDefault();
-        const errEl = document.getElementById("auth-error"); errEl.classList.add("hidden");
-        if (!fbAuth) return showAuthError("Firebase Authentication सुरू झाले नाही.");
-        const email = document.getElementById("auth-identifier").value.trim().toLowerCase();
+        const errEl = document.getElementById("auth-error");
+        errEl.classList.add("hidden");
+        const identifier = document.getElementById("auth-identifier").value.trim().toLowerCase();
         const password = document.getElementById("auth-password").value;
-        if (!email.includes("@")) return showAuthError("ईमेल आणि पासवर्ड वापरा. मोबाईलसाठी OTP लॉगिन निवडा.");
-        const submit = document.getElementById("auth-submit-btn");
-        try {
-          submit.disabled = true; submit.textContent = "कृपया थांबा...";
-          if (authMode === "signup") {
-            const name = document.getElementById("auth-name").value.trim();
-            if (!name) throw new Error("कृपया तुमचे पूर्ण नाव टाका.");
-            if (password.length < 6) throw new Error("पासवर्ड किमान ६ अक्षरांचा असावा.");
-            const credential = await fbAuth.createUserWithEmailAndPassword(email, password);
-            await saveFirebaseProfile(credential.user, { name, target: document.getElementById("auth-target").value, city: document.getElementById("auth-city").value.trim() || "महाराष्ट्र" });
-          } else { await fbAuth.signInWithEmailAndPassword(email, password); }
-          document.getElementById("auth-modal").classList.add("hidden");
-        } catch (error) {
-          const map = { "auth/email-already-in-use":"हा ईमेल आधीच नोंदणीकृत आहे. लॉगिन करा.", "auth/invalid-email":"योग्य ईमेल पत्ता टाका.", "auth/invalid-credential":"ईमेल किंवा पासवर्ड चुकीचा आहे.", "auth/weak-password":"पासवर्ड किमान ६ अक्षरांचा असावा.", "auth/too-many-requests":"अनेक प्रयत्न झाले. थोड्या वेळाने पुन्हा प्रयत्न करा." };
-          showAuthError(map[error.code] || error.message || "लॉगिन अयशस्वी.");
-        } finally { submit.disabled = false; submit.textContent = authMode === "signup" ? "खाते तयार करा" : t("auth_login_btn"); }
+        if (!state.accounts) state.accounts = [];
+
+        if (authMode === "signup") {
+          const name = document.getElementById("auth-name").value.trim();
+          const target = document.getElementById("auth-target").value;
+          const city = document.getElementById("auth-city").value.trim() || "महाराष्ट्र";
+          if (!name) {
+            errEl.textContent = state.lang === "mr" ? "कृपया तुमचे पूर्ण नाव टाका." : "Please enter your full name.";
+            errEl.classList.remove("hidden");
+            return;
+          }
+          if (state.accounts.some(a => a.identifier === identifier)) {
+            errEl.textContent = state.lang === "mr" ? "हे खाते आधीच नोंदवलेले आहे, कृपया लॉगिन करा." : "Account already exists. Please login.";
+            errEl.classList.remove("hidden");
+            return;
+          }
+          const newAcc = { name, identifier, password, target, city };
+          state.accounts.push(newAcc);
+          state.currentUser = { name, identifier, target, city };
+        } else {
+          const found = state.accounts.find(a => a.identifier === identifier && a.password === password);
+          if (!found) {
+            errEl.textContent = state.lang === "mr" ? "चुकीचा ईमेल/मोबाईल किंवा पासवर्ड! नवीन असल्यास 'नवीन खाते' निवडा." : "Invalid credentials! Switch to Register if new.";
+            errEl.classList.remove("hidden");
+            return;
+          }
+          state.currentUser = { name: found.name, identifier: found.identifier, target: found.target, city: found.city };
+        }
+
+        state.userName = `${state.currentUser.name} (${state.currentUser.city})`;
+        state.userTarget = state.currentUser.target;
+        saveState();
+        updateAuthUI();
+        document.getElementById("auth-modal").classList.add("hidden");
+        renderDashboard();
+        showToast(state.lang === "mr" ? `स्वागत आहे, ${state.currentUser.name}!` : `Welcome, ${state.currentUser.name}!`, "success");
       });
-      document.getElementById("google-auth-btn").addEventListener("click", async () => {
-        try { await fbAuth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); document.getElementById("auth-modal").classList.add("hidden"); }
-        catch (error) { showAuthError(error.message || "Google लॉगिन अयशस्वी."); }
+
+      document.getElementById("header-logout-btn").addEventListener("click", () => {
+        state.currentUser = null;
+        saveState();
+        updateAuthUI();
+        renderDashboard();
+        showToast(state.lang === "mr" ? "तुम्ही लॉगआउट झाला आहात." : "Logged out.", "info");
       });
-      document.getElementById("phone-auth-btn").addEventListener("click", async () => {
-        const raw = document.getElementById("auth-identifier").value.trim().replace(/[\\s()-]/g, "");
-        if (!/^[+]?[0-9]{10,13}$/.test(raw)) return showAuthError("मोबाईल नंबर टाका. उदा. +919876543210");
-        const phone = raw.startsWith("+") ? raw : "+91" + raw;
-        try {
-          if (!phoneRecaptcha) phoneRecaptcha = new firebase.auth.RecaptchaVerifier("recaptcha-container", { size: "invisible" }, fbAuth);
-          await phoneRecaptcha.render(); phoneConfirmation = await fbAuth.signInWithPhoneNumber(phone, phoneRecaptcha);
-          const otp = window.prompt("SMS द्वारे आलेला ६ अंकी OTP टाका:");
-          if (otp) { await phoneConfirmation.confirm(otp.trim()); document.getElementById("auth-modal").classList.add("hidden"); }
-        } catch (error) { if (phoneRecaptcha) { try { phoneRecaptcha.clear(); } catch (_) {} phoneRecaptcha = null; } showAuthError(error.message || "OTP लॉगिन अयशस्वी."); }
-      });
-      document.getElementById("header-logout-btn").addEventListener("click", async () => {
-        try { if (fbAuth) await fbAuth.signOut(); state.currentUser = null; saveState(); updateAuthUI(); renderDashboard(); showToast("तुम्ही लॉगआउट झाला आहात.", "info"); }
-        catch (error) { showToast("लॉगआउट करता आले नाही.", "error"); }
-      });
+
       updateAuthUI();
+
       // GK & Current Affairs Controls
       document.getElementById("gk-category").addEventListener("change", renderGK);
       document.getElementById("ca-form").addEventListener("submit", e => {
@@ -4010,6 +4316,81 @@
         showToast(state.lang === "mr" ? `इमेज ${sizeKb.toFixed(1)} KB मध्ये तयार!` : `Compressed to ${sizeKb.toFixed(1)} KB!`, "success");
       });
 
+      // Cinematic Map Tour Controls
+      const startMapTour = () => {
+        const lbl = document.getElementById("map-tour-label");
+        const dwellMs = Math.max(1800, Math.round(4200 / mapTourSpeed));
+        lbl.textContent = t("map_tour_stop");
+        const runStep = (idx) => animateRouteAndFocus(idx, dwellMs);
+        const firstIdx = currentFocusIdx < 0 ? 0 : (currentFocusIdx + 1) % MAHA_MAP_POINTS.length;
+        runStep(firstIdx);
+        mapTourTimer = setInterval(() => {
+          const nextIdx = (mapTourIdx + 1) % MAHA_MAP_POINTS.length;
+          runStep(nextIdx);
+        }, dwellMs);
+      };
+
+      const stopMapTour = () => {
+        if (mapTourTimer) { clearInterval(mapTourTimer); mapTourTimer = null; }
+        if (progressTimer) { cancelAnimationFrame(progressTimer); progressTimer = null; }
+        document.getElementById("map-tour-label").textContent = t("map_tour_start");
+      };
+
+      document.getElementById("map-tour-btn").addEventListener("click", () => {
+        if (mapTourTimer) {
+          stopMapTour();
+        } else {
+          startMapTour();
+        }
+      });
+
+      document.getElementById("map-prev-btn").addEventListener("click", () => {
+        stopMapTour();
+        const prevIdx = currentFocusIdx <= 0 ? MAHA_MAP_POINTS.length - 1 : currentFocusIdx - 1;
+        animateRouteAndFocus(prevIdx);
+      });
+
+      document.getElementById("map-next-btn").addEventListener("click", () => {
+        stopMapTour();
+        const nextIdx = currentFocusIdx < 0 ? 0 : (currentFocusIdx + 1) % MAHA_MAP_POINTS.length;
+        animateRouteAndFocus(nextIdx);
+      });
+
+      document.getElementById("map-speed-btn").addEventListener("click", (e) => {
+        const speeds = [1, 1.5, 2];
+        const next = speeds[(speeds.indexOf(mapTourSpeed) + 1) % speeds.length];
+        mapTourSpeed = next;
+        e.currentTarget.textContent = next + "x";
+        if (mapTourTimer) {
+          stopMapTour();
+          startMapTour();
+        }
+      });
+
+      document.getElementById("map-reset-btn").addEventListener("click", () => {
+        stopMapTour();
+        if (cometAnimFrame) { cancelAnimationFrame(cometAnimFrame); cometAnimFrame = null; }
+        if (activeRouteLayer && mahaMap) { mahaMap.removeLayer(activeRouteLayer); activeRouteLayer = null; }
+        if (cometMarker && mahaMap) { mahaMap.removeLayer(cometMarker); cometMarker = null; }
+        Object.values(mahaMarkers).forEach(mk => {
+          const el = mk.getElement();
+          if (el) {
+            const pin = el.querySelector(".mpsc-pulse-pin");
+            if (pin) pin.classList.remove("active");
+          }
+        });
+        const hud = document.getElementById("mpsc-hud-card");
+        hud.classList.add("hud-hidden");
+        hud.classList.remove("hud-visible");
+        document.getElementById("map-stage-status").textContent = "महाराष्ट्र दर्शन • ९ प्रमुख ठिकाणे";
+        updateMapPillHighlight(-1);
+        currentFocusIdx = -1;
+        mapTourIdx = 0;
+        if (mahaMap) {
+          mahaMap.flyTo([19.4, 75.8], 6, { duration: 1.0 });
+        }
+      });
+
       // Init
       initFirebase();
       applyTranslations();
@@ -4018,6 +4399,48 @@
       switchTab(state.activeTab || "dashboard");
       if (window.lucide) lucide.createIcons();
     });
+  </script>
+  <script>
+    (function () {
+      let deferredPwaPrompt = null;
+      const installBtn = document.getElementById("pwa-install-btn");
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPwaPrompt = e;
+        if (installBtn) {
+          installBtn.classList.remove("hidden");
+        }
+      });
+
+      window.addEventListener("appinstalled", () => {
+        deferredPwaPrompt = null;
+        if (installBtn) {
+          installBtn.innerHTML = '<span>✓ अ‍ॅप इन्स्टॉल झाले</span>';
+          installBtn.disabled = true;
+          installBtn.classList.add("opacity-75");
+        }
+      });
+
+      if (installBtn) {
+        installBtn.addEventListener("click", async () => {
+          if (deferredPwaPrompt) {
+            deferredPwaPrompt.prompt();
+            await deferredPwaPrompt.userChoice;
+            deferredPwaPrompt = null;
+          } else {
+            const tip = document.getElementById("pwa-install-tip");
+            if (tip) tip.classList.toggle("hidden");
+          }
+        });
+      }
+
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch(() => {});
+        });
+      }
+    })();
   </script>
 </body>
 </html>
