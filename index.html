@@ -2121,12 +2121,12 @@
     // FIREBASE REAL-TIME CONFIG (Paste your Firebase config here)
     // =========================================================
     const FIREBASE_CONFIG = {
-      apiKey: "",
-      authDomain: "",
-      projectId: "",
-      storageBucket: "",
-      messagingSenderId: "",
-      appId: ""
+      apiKey: "AIzaSyCRVdbVG31ZeYFUaC2VDidmU8mSJT5d1l0",
+      authDomain: "majhi-mpsc-prep-hub.firebaseapp.com",
+      projectId: "majhi-mpsc-prep-hub",
+      storageBucket: "majhi-mpsc-prep-hub.firebasestorage.app",
+      messagingSenderId: "1041177132592",
+      appId: "1:1041177132592:web:4d81a275e05933b1c537f5"
     };
 
     let fbDb = null;
@@ -2152,17 +2152,24 @@
           badge.textContent = "🟢 Live Sync";
           badge.className = "text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700";
         }
-        fbDb.collection("mpsc_chat").orderBy("ts", "asc").limitToLast(60).onSnapshot(snap => {
+        fbDb.collection("mpsc_chat").orderBy("ts", "asc").limitToLast(100).onSnapshot(snap => {
           const rows = [];
           const myUid = getClientId();
           snap.forEach(doc => {
             const d = doc.data();
             rows.push({ id: doc.id, ...d, isMe: d.uid === myUid });
           });
-          if (rows.length > 0) {
-            state.chatMessages = rows;
-            if (state.activeTab === "community") renderChat();
+          state.chatMessages = rows;
+          saveState();
+          if (state.activeTab === "community") renderChat();
+        }, error => {
+          console.error("MPSC chat live sync error:", error);
+          const status = document.getElementById("fb-status-badge");
+          if (status) {
+            status.textContent = "🔴 Chat Sync Error";
+            status.className = "text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700";
           }
+          showToast("चॅट Sync होत नाही. Firebase Firestore Rules तपासा.", "error");
         });
         fbDb.collection("mpsc_leaderboard").onSnapshot(snap => {
           const peers = [];
@@ -3029,25 +3036,47 @@
         return;
       }
 
+      const safeChat = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
       feed.innerHTML = msgs.map(m => `
         <div class="p-3.5 rounded-2xl border ${m.isMe ? 'bg-orange-50/70 border-orange-200' : 'bg-slate-50 border-slate-200/80'} space-y-1.5">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 flex-wrap">
-              <span class="text-xs font-bold text-slate-900">${m.author}</span>
-              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700">${m.target}</span>
-              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-200/70 text-slate-700">#${m.channel}</span>
+              <span class="text-xs font-bold text-slate-900">${safeChat(m.author || "विद्यार्थी")}</span>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700">${safeChat(m.target || "MPSC Aspirant")}</span>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-200/70 text-slate-700">#${safeChat(m.channel || "General")}</span>
             </div>
-            <span class="text-[11px] text-slate-400">${m.time}</span>
+            <span class="text-[11px] text-slate-400">${safeChat(m.time || "")}</span>
           </div>
-          <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">${m.text}</p>
-          <div class="flex items-center justify-end">
-            <button data-like-msg="${m.id}" type="button" class="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-lg ${m.liked ? 'bg-orange-100 text-orange-700' : 'text-slate-500 hover:bg-slate-200/60'}">
-              👍 <span>${m.likes || 0}</span>
-            </button>
+          <p class="text-xs sm:text-sm text-slate-800 leading-relaxed whitespace-pre-wrap break-words">${safeChat(m.text)}</p>
+          <div class="flex items-center justify-end gap-2">
+            <button data-like-msg="${safeChat(m.id)}" type="button" class="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-lg ${m.liked ? 'bg-orange-100 text-orange-700' : 'text-slate-500 hover:bg-slate-200/60'}">👍 <span>${m.likes || 0}</span></button>
+            ${m.uid && m.uid === getClientId() ? `<button data-delete-msg="${safeChat(m.id)}" type="button" class="text-[11px] font-semibold px-2 py-1 rounded-lg text-rose-600 hover:bg-rose-50">🗑️ Delete</button>` : ""}
           </div>
         </div>
       `).join("");
 
+      feed.querySelectorAll("[data-delete-msg]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const id = btn.getAttribute("data-delete-msg");
+          const msg = state.chatMessages.find(x => x.id === id);
+          if (!msg || msg.uid !== getClientId()) return;
+          if (!confirm("हा मेसेज कायमचा हटवायचा आहे का?")) return;
+          btn.disabled = true;
+          try {
+            if (fbDb) await fbDb.collection("mpsc_chat").doc(id).delete();
+            else {
+              state.chatMessages = state.chatMessages.filter(x => x.id !== id);
+              saveState();
+              renderChat();
+            }
+            showToast("मेसेज हटवला.", "success");
+          } catch (error) {
+            console.error("Chat delete failed:", error);
+            showToast("मेसेज हटवता आला नाही. Firestore Rules मध्ये delete परवानगी तपासा.", "error");
+            btn.disabled = false;
+          }
+        });
+      });
       feed.querySelectorAll("[data-like-msg]").forEach(btn => {
         btn.addEventListener("click", () => {
           const id = btn.getAttribute("data-like-msg");
@@ -3871,16 +3900,23 @@
           liked: false,
           isMe: true
         };
+        inp.value = "";
         if (fbDb) {
-          fbDb.collection("mpsc_chat").add(msgObj).catch(() => {});
+          fbDb.collection("mpsc_chat").add(msgObj).then(() => {
+            showToast("मेसेज पाठवला.", "success");
+          }).catch(error => {
+            console.error("Chat send failed:", error);
+            showToast("मेसेज पाठवता आला नाही. इंटरनेट आणि Firestore Rules तपासा.", "error");
+            inp.value = txt;
+          });
         } else {
           state.chatMessages.push({ id: "m_" + Date.now(), ...msgObj });
+          saveState();
+          renderChat();
+          showToast("मेसेज फक्त या डिव्हाइसवर सेव्ह झाला; Live Sync उपलब्ध नाही.", "error");
         }
-        saveState();
-        inp.value = "";
-        renderChat();
         const feed = document.getElementById("chat-messages");
-        feed.scrollTop = feed.scrollHeight;
+        if (feed) feed.scrollTop = feed.scrollHeight;
       });
 
       // Tools (Flashcards, Daily Tasks)
